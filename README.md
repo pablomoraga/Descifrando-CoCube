@@ -1,0 +1,35 @@
+# Descifrando CoCube
+
+Material fácil de usar para talleres y para el aula con el robot CoCube.
+
+**Web: https://pablomoraga.github.io/Descifrando-CoCube/**
+
+La función de este repositorio es recopilar actividades, retos, talleres y tapetes listos para usar con alumnado de 8 a 16 años.
+
+## Qué hay
+
+- **Para empezar** y **Conoce CoCube**: conectar el robot, sus partes y sus módulos.
+- **Conoce MicroBlocks**: la ventana del programa, las bibliotecas y cómo guardar.
+- **Comenzamos**: 33 actividades que se hacen con el kit inicial y su tapete.
+- **Practicamos**: 20 juegos y retos por equipos.
+- **Modo experto**: 13 retos con sensores, pinza, luces, micro:bit e internet.
+- **Talleres**: dos guiones de una hora y una secuencia de seis sesiones.
+- **Tapetes**: seis dibujos en A3 para colocar debajo del tapete transparente de CoCube.
+- **Para saber más**: fundamentos técnicos, cuidados del robot, problemas frecuentes y créditos.
+
+Cada actividad tiene objetivo, pistas, programa en MicroBlocks y ficha técnica para el profesorado. Muchas tienen también versión en Python.
+
+## Cómo está organizado
+
+- `docs/`: la web, los programas (`docs/programas`) y los tapetes en PDF (`docs/tapetes`).
+- `LICENSE.md`: licencias del contenido y de los materiales de otras personas.
+
+## Estado
+
+Los programas se han revisado en el simulador. Los tiempos, las velocidades y el alcance de la pinza pueden necesitar un ajuste en cada robot. Si encuentras un error, abre una [incidencia](https://github.com/pablomoraga/Descifrando-CoCube/issues).
+
+## Autor y licencia
+
+Pablo Moraga. Contenidos con licencia [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es). Las bibliotecas de MicroBlocks incluidas en los programas `.ubp` tienen licencia MPL 2.0.
+
+Material independiente, sin relación comercial con los fabricantes de CoCube ni con MicroBlocks.

@@ -5,7 +5,7 @@ description 'La brújula testaruda'
 
 script 50 50 {
 whenStarted
-'CoCube set emoji' 'smug' 4
+'led_displayImage' 'silly'
 forever {
   if (('[data:join]' '' ('CoCube on the mat')) == 'true') {
     'CoCube rotate to angle' 180 25

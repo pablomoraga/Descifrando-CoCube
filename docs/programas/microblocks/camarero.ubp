@@ -6,7 +6,7 @@ variables orden mesa
 
 script 50 50 {
 whenStarted
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 forever {
   orden = ('ccmodule_ASR get command')
   if (and (orden >= 52) (orden <= 54)) {
@@ -18,7 +18,8 @@ forever {
     playMIDIKey 79 300
   } (orden == 81) {
     'CoCube move to' 150 160 40
-    'CoCube set emoji' 'happy' 4
+    '[tft:clear]'
+'led_displayImage' 'happy'
   }
   waitMillis 100
 }

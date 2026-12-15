@@ -14,7 +14,7 @@ alcance = 37
 'ccmodule_gripper close'
 waitMillis 400
 'CoCube move by step' 'cocube;backward' 30 20
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 }
 
 

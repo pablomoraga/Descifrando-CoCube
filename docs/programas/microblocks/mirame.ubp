@@ -5,7 +5,7 @@ description 'No me quita ojo'
 
 script 50 50 {
 whenStarted
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 forever {
   if (('[data:join]' '' ('CoCube on the mat')) == 'true') {
     'CoCube point towards' 150 100 25

@@ -9,7 +9,7 @@ whenStarted
 '[ble:radioSetGroup]' 7
 gas = 0
 giro = 0
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 forever {
   if (bleRadio_messageReceived) {
     if ((bleRadio_receivedString) == 'x') {

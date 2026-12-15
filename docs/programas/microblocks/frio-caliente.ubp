@@ -6,7 +6,7 @@ variables tx ty lejos
 
 script 50 50 {
 whenStarted
-'CoCube set emoji' 'naughty' 4
+'led_displayImage' 'silly'
 tx = (random 30 270)
 ty = (random 40 170)
 lejos = 999
@@ -22,7 +22,8 @@ repeatUntil (lejos < 15) {
   playMIDIKey 72 50
   waitMillis (80 + (lejos * 5))
 }
-'CoCube set emoji' 'star-struck' 4
+'[tft:clear]'
+'led_displayImage' 'heart'
 playMIDIKey 72 120
 playMIDIKey 76 120
 playMIDIKey 79 120

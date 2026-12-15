@@ -7,21 +7,21 @@ variables energia
 script 50 50 {
 whenStarted
 energia = 5
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 }
 
 script 470 50 {
 whenButtonPressed 'A'
 if (energia > 0) {
   energia += -1
-  'CoCube set emoji' 'laughing' 4
+  'led_displayImage' 'silly'
   playMIDIKey 76 100
   'CoCube rotate for msecs' 'cocube;left' 40 500
   'CoCube rotate for msecs' 'cocube;right' 40 500
   playMIDIKey 79 100
-  'CoCube set emoji' 'happy' 4
+  'led_displayImage' 'happy'
 } else {
-  'CoCube set emoji' 'sleeping' 4
+  'led_displayImage' 'asleep'
   playMIDIKey 45 500
 }
 }
@@ -29,10 +29,10 @@ if (energia > 0) {
 script 50 370 {
 whenButtonPressed 'B'
 energia += 3
-'CoCube set emoji' 'kiss' 4
+'led_displayImage' 'heart'
 playMIDIKey 67 120
 playMIDIKey 72 120
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 }
 
 

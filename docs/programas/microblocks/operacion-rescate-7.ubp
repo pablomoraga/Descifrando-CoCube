@@ -10,7 +10,7 @@ tx = (random 30 270)
 ty = (random 40 170)
 encontrado = 0
 fila = 40
-'CoCube set emoji' 'nerdy' 4
+'led_displayImage' 'fabulous'
 repeatUntil (or (encontrado == 1) (fila > 170)) {
   'CoCube move to' 30 fila 45
   'CoCube move to' 270 fila 45
@@ -28,7 +28,7 @@ repeatUntil (encontrado == 1) {
     encontrado = 1
     stopAll
     'CoCube wheels break'
-    'CoCube set emoji' 'star-struck' 4
+    'led_displayImage' 'heart'
     playMIDIKey 84 400
   }
 }

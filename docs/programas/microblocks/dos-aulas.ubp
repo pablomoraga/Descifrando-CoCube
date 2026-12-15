@@ -9,17 +9,17 @@ whenStarted
 wifiConnect 'NOMBRE_WIFI' 'CONTRASENA'
 'MQTT connect to' 'broker.emqx.io'
 'MQTT sub' 'cocube/tema-unico-4821'
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 forever {
   evento = ('[net:MQTTLastEvent]')
   if (evento != '') {
     mensaje = ('MQTT event payload' evento)
     if (mensaje == 'hola') {
-      'CoCube set emoji' 'kiss' 4
+      'led_displayImage' 'heart'
       playMIDIKey 76 200
       playMIDIKey 79 300
     } (mensaje == 'baila') {
-      'CoCube set emoji' 'star-struck' 4
+      'led_displayImage' 'heart'
       'CoCube rotate for msecs' 'cocube;left' 45 1000
       'CoCube rotate for msecs' 'cocube;right' 45 1000
     }

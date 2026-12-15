@@ -5,13 +5,13 @@ description 'El pirata despistado'
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 'CoCube move to' 95 108 40
 playMIDIKey 60 200
 'CoCube move to' 150 58 40
 playMIDIKey 64 200
 'CoCube move to' 222 145 40
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 }
 
 

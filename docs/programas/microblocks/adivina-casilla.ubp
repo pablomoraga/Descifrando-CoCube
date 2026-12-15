@@ -5,7 +5,7 @@ description 'Adivina tu casilla'
 
 script 50 50 {
 whenStarted
-'CoCube set emoji' 'nerdy' 4
+'led_displayImage' 'fabulous'
 }
 
 script 470 50 {
@@ -16,7 +16,8 @@ if ('CoCube on the mat') {
   '[tft:text]' ('[data:join]' 'Y ' ('CoCube position_Y')) 20 140 (colorSwatch 90 200 255 255) 7 false
   playMIDIKey 76 100
 } else {
-  'CoCube set emoji' 'scared' 4
+  '[tft:clear]'
+'led_displayImage' 'surprised'
 }
 }
 

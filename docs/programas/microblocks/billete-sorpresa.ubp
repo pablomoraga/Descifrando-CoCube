@@ -32,7 +32,8 @@ if (i > 0) {
   playMIDIKey 72 200
   playMIDIKey 76 300
   'CoCube move to' (at i lx) (at i ly) 45
-  'CoCube set emoji' 'cool' 4
+  '[tft:clear]'
+'led_displayImage' 'fabulous'
 }
 }
 

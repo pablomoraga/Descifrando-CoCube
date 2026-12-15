@@ -30,7 +30,7 @@ for i 3 {
   'CoCube move to' 200 (at i puente) 40
   'CoCube move to' 100 (at i puente) 40
 }
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 }
 
 

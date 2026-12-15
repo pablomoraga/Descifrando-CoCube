@@ -9,7 +9,7 @@ repeat 4 {
   'CoCube move for msecs' 'cocube;forward' 35 800
   'CoCube rotate for msecs' 'cocube;left' 30 950
 }
-'CoCube set emoji' 'dizzy' 4
+'led_displayImage' 'confused'
 }
 
 

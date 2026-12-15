@@ -5,7 +5,7 @@ description 'El tranvía'
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 forever {
   if ('ccmodule_tracker on black' 'all') {
     'CoCube wheels break'

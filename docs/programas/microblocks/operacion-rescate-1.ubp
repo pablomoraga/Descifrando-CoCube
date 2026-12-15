@@ -8,7 +8,7 @@ script 50 50 {
 whenButtonPressed 'A'
 tiempo = 1000
 'CoCube move for msecs' 'cocube;forward' 40 tiempo
-'CoCube set emoji' 'nerdy' 4
+'led_displayImage' 'fabulous'
 }
 
 

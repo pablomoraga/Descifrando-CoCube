@@ -20,7 +20,8 @@ if (palas > 0) {
   lejos = ((absoluteValue (('CoCube position_X') - tx)) + (absoluteValue (('CoCube position_Y') - ty)))
   if (lejos < 25) {
     palas = 0
-    'CoCube set emoji' 'star-struck' 4
+    '[tft:clear]'
+'led_displayImage' 'heart'
     playMIDIKey 76 150
     playMIDIKey 84 400
   } else {
@@ -30,7 +31,8 @@ if (palas > 0) {
     playMIDIKey 50 200
     if (palas == 0) {
       waitMillis 2000
-      'CoCube set emoji' 'crying' 4
+      '[tft:clear]'
+'led_displayImage' 'sad'
     }
   }
 }

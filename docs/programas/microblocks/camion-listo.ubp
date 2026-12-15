@@ -16,11 +16,11 @@ if (x < 80) {
 } else {
   destino = 115
 }
-'CoCube set emoji' 'nerdy' 4
+'led_displayImage' 'fabulous'
 'CoCube move to' x 100 40
 'CoCube move to' destino 100 40
 'CoCube move to' destino 42 40
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 playMIDIKey 72 100
 playMIDIKey 79 300
 }

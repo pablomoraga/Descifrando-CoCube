@@ -6,7 +6,7 @@ description 'La grúa de la feria'
 script 50 50 {
 whenButtonPressed 'A+B'
 'ccmodule_gripper open'
-'CoCube set emoji' 'naughty' 4
+'led_displayImage' 'silly'
 'CoCube rotate' 'cocube;left' 10
 }
 
@@ -23,7 +23,7 @@ whenButtonPressed 'B'
 'ccmodule_gripper close'
 waitMillis 500
 'CoCube move for msecs' 'cocube;backward' 30 900
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 playMIDIKey 79 300
 }
 

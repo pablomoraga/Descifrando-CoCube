@@ -6,14 +6,14 @@ variables velocidad
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 velocidad = 10
 repeat 8 {
   'CoCube rotate for msecs' 'cocube;left' velocidad 400
   velocidad += 5
 }
 'CoCube wheels break'
-'CoCube set emoji' 'dizzy' 4
+'led_displayImage' 'confused'
 }
 
 

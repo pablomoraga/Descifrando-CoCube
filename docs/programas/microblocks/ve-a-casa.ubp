@@ -5,9 +5,9 @@ description 'Vuelve a casa'
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'neutral' 4
+'led_displayImage' 'meh'
 'CoCube move to' 150 100 40
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 playMIDIKey 79 250
 }
 

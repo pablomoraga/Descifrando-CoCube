@@ -6,11 +6,11 @@ variables tiempo
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'naughty' 4
+'led_displayImage' 'silly'
 tiempo = (random 1500 4000)
 'CoCube rotate for msecs' 'cocube;left' 45 tiempo
 'CoCube rotate for msecs' 'cocube;left' 20 500
-'CoCube set emoji' 'shocked' 4
+'led_displayImage' 'surprised'
 playMIDIKey 84 100
 playMIDIKey 84 300
 }

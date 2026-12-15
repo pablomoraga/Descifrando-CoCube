@@ -5,7 +5,7 @@ description 'Baile con estribillo'
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 repeat 2 {
   'CoCube rotate for msecs' 'cocube;left' 40 300
   playMIDIKey 67 100
@@ -14,7 +14,7 @@ repeat 2 {
   'CoCube move for msecs' 'cocube;forward' 40 300
   'CoCube move for msecs' 'cocube;backward' 40 300
 }
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 'CoCube rotate for msecs' 'cocube;left' 45 1200
 playMIDIKey 74 150
 playMIDIKey 79 300

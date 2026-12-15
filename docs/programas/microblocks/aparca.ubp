@@ -5,11 +5,11 @@ description 'Aparca entre dos libros'
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'nerdy' 4
+'led_displayImage' 'fabulous'
 'CoCube move for msecs' 'cocube;forward' 30 1200
 'CoCube rotate for msecs' 'cocube;left' 30 950
 'CoCube move for msecs' 'cocube;backward' 25 1000
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 playMIDIKey 72 120
 playMIDIKey 79 200
 }

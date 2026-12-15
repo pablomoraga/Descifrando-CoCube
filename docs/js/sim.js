@@ -1,7 +1,8 @@
 // Simulador didáctico de CoCube. Ejecuta los mismos programas que se cargan en MicroBlocks.
 // Es aproximado: la velocidad real del robot depende de la batería y de la superficie.
 (function (G) {
-  var EMO = {happy:'😄',naughty:'😜','star-struck':'🤩',kiss:'😘',laughing:'😂',neutral:'😐',smug:'😏',crying:'😭',sleeping:'😴',awkward:'😬',shocked:'😱',nerdy:'🤓',cool:'😎',scared:'😨',angry:'😡',cold:'🥶',hot:'🥵',nauseated:'🤢',vomiting:'🤮',dizzy:'😵'};
+  // imágenes de la biblioteca Pantalla LED: 25 bits, de izquierda a derecha y de arriba abajo
+  var LED = {heart:4685802,yes:2269696,no:18157905,happy:15237440,sad:18284864,confused:22348096,angry:23036241,asleep:459616,surprised:4526090,silly:25984017,fabulous:15008639,meh:2236443};
   var KV = 1.0, TR = 36, MARK = {}, R2 = 180 / Math.PI;
   function norm(a) { return ((a % 360) + 360) % 360; }
   function dif(a) { a = norm(a); return a > 180 ? a - 360 : a; }
@@ -130,7 +131,7 @@
       case '[tft:triangle]': S.draw({k: 't', p: [e(1), e(2), e(3), e(4), e(5), e(6)], c: S.col(e(7)), f: e(8)}); return;
       case '[tft:line]': S.draw({k: 'l', p: [e(1), e(2), e(3), e(4)], c: S.col(e(5))}); return;
       case '[tft:text]': S.draw({k: 'x', t: String(e(1)), x: e(2), y: e(3), c: S.col(e(4)), s: n[5] == null ? 2 : e(5)}); S.note('texto', String(e(1))); return;
-      case 'CoCube set emoji': k = e(1); if (!EMO[k]) throw 'emoji ' + k; S.scr = []; S.draw({k: 'e', e: EMO[k], s: e(2)}); S.note('cara', k); yield 60; return;
+      case 'led_displayImage': k = e(1); if (!LED[k]) throw 'imagen ' + k; S.scr = S.scr.filter(function (d) { return d.k !== 'led'; }); S.draw({k: 'led', b: LED[k]}); S.note('cara', k); yield 5; return;
       case 'scroll_text': k = String(e(1)); S.note('texto', k); for (i = 0; i < k.length; i++) { S.scr = [{k: 'big', t: k[i]}]; yield 350; } S.scr = []; return;
       case 'displayCharacter': S.scr = [{k: 'big', t: String(e(1)).slice(0, 1)}]; S.note('texto', String(e(1))); return;
       // ruedas
@@ -181,7 +182,7 @@
       else if (d.k === 't') { c.moveTo(d.p[0], d.p[1]); c.lineTo(d.p[2], d.p[3]); c.lineTo(d.p[4], d.p[5]); c.closePath(); d.f ? c.fill() : c.stroke(); }
       else if (d.k === 'l') { c.moveTo(d.p[0], d.p[1]); c.lineTo(d.p[2], d.p[3]); c.stroke(); }
       else if (d.k === 'x') { c.font = '700 ' + 9.4 * d.s + 'px Consolas,Menlo,monospace'; c.textBaseline = 'top'; for (var i = 0; i < d.t.length; i++) c.fillText(d.t[i], d.x + i * 6 * d.s, d.y); }
-      else if (d.k === 'e') { c.font = 60 + d.s * 30 + 'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(d.e, 120, 132); c.textAlign = 'left'; }
+      else if (d.k === 'led') for (var q = 0; q < 25; q++) { c.fillStyle = d.b >> q & 1 ? '#00ff00' : '#000'; c.fillRect(3 + q % 5 * 47, 3 + Math.floor(q / 5) * 47, 44, 44); }
       else if (d.k === 'big') { c.fillStyle = '#4fe07c'; c.font = '800 190px Consolas,Menlo,monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(d.t, 120, 128); c.textAlign = 'left'; }
     });
   };

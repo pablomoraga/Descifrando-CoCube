@@ -6,7 +6,7 @@ variables interior
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 interior = 5
 repeat 14 {
   'CoCube set wheel' interior 45

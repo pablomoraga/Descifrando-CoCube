@@ -13,9 +13,11 @@ pila = ('CoCube battery percentage')
 '[tft:text]' pila 70 170 (colorSwatch 255 255 255 255) 6 false
 waitMillis 2000
 if (pila < 30) {
-  'CoCube set emoji' 'sleeping' 4
+  '[tft:clear]'
+'led_displayImage' 'asleep'
 } else {
-  'CoCube set emoji' 'cool' 4
+  '[tft:clear]'
+'led_displayImage' 'fabulous'
 }
 }
 

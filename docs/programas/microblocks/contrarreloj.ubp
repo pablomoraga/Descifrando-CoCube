@@ -19,10 +19,12 @@ repeat 5 {
   }
   if (and ((absoluteValue (('CoCube position_X') - (at i sitios))) < 32) (('CoCube position_Y') < 75)) {
     puntos += 1
-    'CoCube set emoji' 'happy' 4
+    '[tft:clear]'
+'led_displayImage' 'happy'
     playMIDIKey 84 300
   } else {
-    'CoCube set emoji' 'crying' 4
+    '[tft:clear]'
+'led_displayImage' 'sad'
     playMIDIKey 45 400
   }
   waitMillis 1000

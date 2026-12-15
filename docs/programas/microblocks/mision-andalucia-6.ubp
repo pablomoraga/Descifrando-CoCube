@@ -20,7 +20,8 @@ waitMillis 3000
 '[tft:text]' 'JAEN' 12 95 (colorSwatch 255 210 40 255) 5 false
 playMIDIKey 79 300
 waitMillis 3000
-'CoCube set emoji' 'star-struck' 4
+'[tft:clear]'
+'led_displayImage' 'heart'
 playMIDIKey 79 150
 playMIDIKey 84 400
 }

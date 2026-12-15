@@ -9,7 +9,8 @@ whenButtonPressed 'A'
 lx = ('[data:makeList]' 66 88 118 146 182 214 249 276)
 ly = ('[data:makeList]' 55 132 66 140 68 140 58 136)
 nombres = ('[data:makeList]' 'MERCURIO' 'VENUS' 'TIERRA' 'MARTE' 'JUPITER' 'SATURNO' 'URANO' 'NEPTUNO')
-'CoCube set emoji' 'cool' 4
+'[tft:clear]'
+'led_displayImage' 'fabulous'
 for i 8 {
   'CoCube move to' (at i lx) (at i ly) 45
   '[tft:rect]' 0 0 240 240 (colorSwatch 0 0 0 255) true
@@ -17,7 +18,8 @@ for i 8 {
   playMIDIKey (84 - (i * 5)) 400
   waitMillis 800
 }
-'CoCube set emoji' 'star-struck' 4
+'[tft:clear]'
+'led_displayImage' 'heart'
 }
 
 

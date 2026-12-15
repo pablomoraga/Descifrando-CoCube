@@ -8,19 +8,19 @@ script 50 50 {
 whenButtonPressed 'A'
 fin = 0
 repeatUntil (fin == 1) {
-  'CoCube set emoji' 'sleeping' 4
+  'led_displayImage' 'asleep'
   ritmo = (random 150 500)
   repeat (random 3 8) {
     playMIDIKey 72 100
     waitMillis ritmo
   }
   'CoCube rotate for msecs' 'cocube;right' 40 1400
-  'CoCube set emoji' 'angry' 4
+  'led_displayImage' 'angry'
   playMIDIKey 48 400
   waitMillis 3000
   'CoCube rotate for msecs' 'cocube;left' 40 1400
 }
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 playMIDIKey 79 150
 playMIDIKey 84 400
 }

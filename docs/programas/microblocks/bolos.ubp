@@ -14,7 +14,8 @@ apuntando = 0
 script 470 50 {
 whenButtonPressed 'A+B'
 apuntando = 1
-'CoCube set emoji' 'smug' 4
+'[tft:clear]'
+'led_displayImage' 'silly'
 'CoCube rotate for msecs' 'cocube;right' 12 900
 repeatUntil (apuntando == 0) {
   'CoCube rotate' 'cocube;left' 12
@@ -37,9 +38,11 @@ playMIDIKey 72 100
 
 script 470 370 {
 whenButtonPressed 'B'
-'CoCube set emoji' 'angry' 4
+'[tft:clear]'
+'led_displayImage' 'angry'
 'CoCube move for msecs' 'cocube;forward' 50 1500
-'CoCube set emoji' 'laughing' 4
+'[tft:clear]'
+'led_displayImage' 'happy'
 }
 
 

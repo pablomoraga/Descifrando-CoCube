@@ -6,7 +6,7 @@ variables ox oy
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'nerdy' 4
+'led_displayImage' 'fabulous'
 ox = ('[data:makeList]' 146 178 191 178 146 114 101 114)
 oy = ('[data:makeList]' 95 108 140 172 185 172 140 108)
 repeat 2 {
@@ -16,7 +16,7 @@ repeat 2 {
   }
 }
 stopTone
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 }
 
 

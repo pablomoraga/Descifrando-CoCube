@@ -9,7 +9,7 @@ waitMillis 500
 'CoCube move for msecs' 'cocube;forward' 40 1500
 'CoCube rotate for msecs' 'cocube;left' 30 1900
 'CoCube move for msecs' 'cocube;forward' 40 1500
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 playMIDIKey 79 300
 }
 

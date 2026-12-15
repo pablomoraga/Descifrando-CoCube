@@ -9,7 +9,8 @@ whenButtonPressed 'A'
 lx = ('[data:makeList]' 33 80 65 158 140 189 199 254)
 ly = ('[data:makeList]' 121 112 165 153 82 89 125 146)
 orden = ('[data:makeList]' 1 2 3 4 5 6 7 8)
-'CoCube set emoji' 'cool' 4
+'[tft:clear]'
+'led_displayImage' 'fabulous'
 'CoCube move to' (at (at 1 orden) lx) (at (at 1 orden) ly) 45
 resetTimer
 for i orden {

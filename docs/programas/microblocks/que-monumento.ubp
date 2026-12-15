@@ -9,13 +9,14 @@ whenStarted
 lx = ('[data:makeList]' 33 80 65 158 140 189 199 254)
 ly = ('[data:makeList]' 121 112 165 153 82 89 125 146)
 nombres = ('[data:makeList]' 'HUELVA' 'SEVILLA' 'CADIZ' 'MALAGA' 'CORDOBA' 'JAEN' 'GRANADA' 'ALMERIA')
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 }
 
 script 470 50 {
 whenButtonPressed 'A'
 i = (random 1 8)
-'CoCube set emoji' 'smug' 4
+'[tft:clear]'
+'led_displayImage' 'silly'
 'CoCube move to' (at i lx) (at i ly) 45
 repeat 10 {
   playMIDIKey 60 60

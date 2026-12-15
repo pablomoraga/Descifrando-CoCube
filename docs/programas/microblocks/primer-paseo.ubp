@@ -5,7 +5,7 @@ description 'Primer paseo'
 
 script 50 50 {
 whenStarted
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 }
 
 script 470 50 {

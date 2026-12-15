@@ -6,7 +6,7 @@ description 'Robots espejo'
 script 50 50 {
 whenStarted
 '[net:ESPNowSetGroup]' 7
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 forever {
   if (espNow_receive_pair) {
     'CoCube rotate to angle' (espNow_last_number) 30

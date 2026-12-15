@@ -22,7 +22,7 @@ waitMillis 400
 'ccmodule_gripper open'
 waitMillis 400
 'CoCube move by step' 'cocube;backward' 30 25
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 playMIDIKey 79 300
 }
 

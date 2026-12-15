@@ -5,7 +5,7 @@ description 'El cartero de Andalucía'
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 'ccmodule_gripper open'
 'CoCube move to' 130 112 35
 'CoCube point towards' 80 112 25
@@ -17,7 +17,7 @@ waitMillis 500
 'ccmodule_gripper open'
 waitMillis 500
 'CoCube move by step' 'cocube;backward' 25 25
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 playMIDIKey 79 300
 }
 

@@ -9,7 +9,7 @@ whenButtonPressed 'A'
 playMIDIKey 72 300
 'CoCube move to' 199 125 40
 playMIDIKey 79 300
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 }
 
 

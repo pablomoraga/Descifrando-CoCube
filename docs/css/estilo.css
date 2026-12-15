@@ -495,3 +495,8 @@ label.btn-sec{cursor:pointer}.acciones button.btn-sec{font:inherit;font-weight:6
 @media (max-width:620px){.cab{gap:14px;flex-wrap:wrap}.cab .led{width:64px;height:64px}}
 
 label.btn-sec{font:600 17.5px system-ui,sans-serif}
+/* pasos: primero los bloques, el dibujo pequeño a la derecha */
+.guia>li{grid-template-columns:44px minmax(0,1fr) 92px;align-items:start}.paso-i{width:92px;grid-column:3;grid-row:1}.paso-t{grid-column:2;grid-row:1}
+.proy-body .guia>li{grid-template-columns:1.8em minmax(0,1fr) 5em}.proy-body .paso-i{width:5em}.proy-body .paso-n{padding:0;border:0;border-radius:50%;background:var(--k);color:#fff;font:800 .9em/1 system-ui,sans-serif;width:1.8em;height:1.8em}
+@media (max-width:620px){.guia>li{grid-template-columns:38px minmax(0,1fr) 64px;gap:8px 10px;padding:12px 10px}.paso-n{width:38px;height:38px}.paso-i{width:64px;grid-column:3;grid-row:1}.paso-t{display:contents}.paso-t>b,.paso-t>small,.paso-t>span:not(.bq){grid-column:2}.paso-b{grid-column:1/-1;margin-top:2px}.paso-n{grid-row:1/4}.paso-i{grid-row:1/4}}
+@media print{.guia>li{grid-template-columns:minmax(0,1fr) 92px}.paso-t{grid-column:1}.paso-i{grid-column:2;width:92px}}

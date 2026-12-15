@@ -6,21 +6,21 @@ variables normal luz
 
 script 50 50 {
 whenStarted
-'CoCube set emoji' 'sleeping' 4
+'led_displayImage' 'asleep'
 waitMillis 500
 normal = ('ccmodule_DLight level')
 forever {
   luz = ('ccmodule_DLight level')
   if (luz > ((normal * 2) + 10)) {
-    'CoCube set emoji' 'scared' 4
+    'led_displayImage' 'surprised'
     playMIDIKey 90 200
     'CoCube move for msecs' 'cocube;backward' 45 600
   } (luz < (normal / 2)) {
-    'CoCube set emoji' 'naughty' 4
+    'led_displayImage' 'silly'
     'CoCube rotate for msecs' 'cocube;left' 30 200
     'CoCube rotate for msecs' 'cocube;right' 30 200
   } else {
-    'CoCube set emoji' 'sleeping' 4
+    'led_displayImage' 'asleep'
   }
   waitMillis 200
 }

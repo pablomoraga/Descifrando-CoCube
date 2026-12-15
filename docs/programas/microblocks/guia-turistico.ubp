@@ -17,7 +17,8 @@ for i 8 {
   playMIDIKey 79 250
   waitMillis 1500
 }
-'CoCube set emoji' 'star-struck' 4
+'[tft:clear]'
+'led_displayImage' 'heart'
 }
 
 

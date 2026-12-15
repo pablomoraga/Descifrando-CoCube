@@ -6,7 +6,7 @@ description 'Robots espejo'
 script 50 50 {
 whenStarted
 '[net:ESPNowSetGroup]' 7
-'CoCube set emoji' 'smug' 4
+'led_displayImage' 'silly'
 forever {
   espNow_send_pair 'angulo' ('CoCube direction')
   waitMillis 200

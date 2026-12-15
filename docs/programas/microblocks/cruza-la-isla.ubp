@@ -7,13 +7,13 @@ variables jugando d1 d2
 script 50 50 {
 whenButtonPressed 'A'
 jugando = 1
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 'CoCube move to' 60 50 40
 'CoCube move to' 150 58 40
 'CoCube move to' 250 62 40
 if (jugando == 1) {
   jugando = 0
-  'CoCube set emoji' 'star-struck' 4
+  'led_displayImage' 'heart'
   playMIDIKey 79 150
   playMIDIKey 84 400
 }
@@ -29,7 +29,7 @@ repeatUntil (jugando == 0) {
     jugando = 0
     stopAll
     'CoCube wheels break'
-    'CoCube set emoji' 'crying' 4
+    'led_displayImage' 'sad'
     playMIDIKey 40 600
   }
   waitMillis 50

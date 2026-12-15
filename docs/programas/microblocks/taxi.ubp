@@ -6,7 +6,7 @@ variables x y
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'cool' 4
+'led_displayImage' 'fabulous'
 repeat 5 {
   x = (random 30 270)
   y = (random 30 170)
@@ -14,7 +14,7 @@ repeat 5 {
   playMIDIKey 65 120
   playMIDIKey 65 120
 }
-'CoCube set emoji' 'kiss' 4
+'led_displayImage' 'heart'
 }
 
 

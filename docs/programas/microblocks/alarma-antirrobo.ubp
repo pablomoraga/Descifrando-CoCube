@@ -7,11 +7,11 @@ script 50 50 {
 whenStarted
 forever {
   if (not ('CoCube on the mat')) {
-    'CoCube set emoji' 'angry' 4
+    'led_displayImage' 'angry'
     playMIDIKey 88 120
     playMIDIKey 76 120
   } else {
-    'CoCube set emoji' 'sleeping' 4
+    'led_displayImage' 'asleep'
     waitMillis 400
   }
 }

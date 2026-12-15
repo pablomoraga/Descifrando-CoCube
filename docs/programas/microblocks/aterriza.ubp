@@ -6,7 +6,8 @@ variables volando lejos puntos
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'nerdy' 4
+'[tft:clear]'
+'led_displayImage' 'fabulous'
 'CoCube point towards' 146 140 30
 playMIDIKey 60 200
 volando = 1

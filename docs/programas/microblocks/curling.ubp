@@ -20,7 +20,8 @@ lejos = ((absoluteValue (('CoCube position_X') - 150)) + (absoluteValue (('CoCub
 '[tft:rect]' 0 0 240 240 (colorSwatch 40 110 240 255) true
 '[tft:text]' lejos 60 70 (colorSwatch 255 255 255 255) 12 false
 if (lejos < 15) {
-  'CoCube set emoji' 'star-struck' 4
+  '[tft:clear]'
+'led_displayImage' 'heart'
   playMIDIKey 84 400
 }
 }

@@ -14,7 +14,7 @@ repeatUntil (lejos < 15) {
   playMIDIKey 72 50
   waitMillis (80 + (lejos * 5))
 }
-'CoCube set emoji' 'star-struck' 4
+'led_displayImage' 'heart'
 playMIDIKey 84 400
 }
 

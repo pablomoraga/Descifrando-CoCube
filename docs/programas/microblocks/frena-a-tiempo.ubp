@@ -5,14 +5,14 @@ description 'Frena a tiempo'
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'smug' 4
+'led_displayImage' 'silly'
 'CoCube move' 'cocube;forward' 45
 }
 
 script 470 50 {
 whenButtonPressed 'B'
 'CoCube wheels break'
-'CoCube set emoji' 'awkward' 4
+'led_displayImage' 'confused'
 playMIDIKey 55 200
 }
 

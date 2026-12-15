@@ -6,22 +6,22 @@ variables gesto
 
 script 50 50 {
 whenStarted
-'CoCube set emoji' 'happy' 4
+'led_displayImage' 'happy'
 forever {
   gesto = ('paj7620 read')
   if (gesto == 'up') {
-    'CoCube set emoji' 'laughing' 4
+    'led_displayImage' 'silly'
     'CoCube move for msecs' 'cocube;forward' 50 150
     'CoCube move for msecs' 'cocube;backward' 50 150
     playMIDIKey 84 100
   } (gesto == 'down') {
-    'CoCube set emoji' 'sleeping' 4
+    'led_displayImage' 'asleep'
     playMIDIKey 48 600
   } (gesto == 'clockwise') {
-    'CoCube set emoji' 'dizzy' 4
+    'led_displayImage' 'confused'
     'CoCube rotate for msecs' 'cocube;left' 45 1500
   } (gesto == 'left') {
-    'CoCube set emoji' 'smug' 4
+    'led_displayImage' 'fabulous'
     'CoCube rotate for msecs' 'cocube;left' 35 400
   }
   waitMillis 50

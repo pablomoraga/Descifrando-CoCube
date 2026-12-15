@@ -5,7 +5,7 @@ description 'La ronda del vigilante'
 
 script 50 50 {
 whenButtonPressed 'A'
-'CoCube set emoji' 'nerdy' 4
+'led_displayImage' 'fabulous'
 'CoCube move to' 40 40 45
 playMIDIKey 60 200
 'CoCube move to' 260 40 45
@@ -14,7 +14,7 @@ playMIDIKey 64 200
 playMIDIKey 67 200
 'CoCube move to' 40 160 45
 playMIDIKey 72 400
-'CoCube set emoji' 'sleeping' 4
+'led_displayImage' 'asleep'
 }
 
 

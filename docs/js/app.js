@@ -10,14 +10,98 @@
       var s = slugOf(a.getAttribute('href')); a.classList.toggle('done', !!(s && done[s]));
     });
   }
-  // marcar prácticas y proyectos como hechos
-  var here = slugOf(location.pathname);
-  if (document.querySelector('.ficha') && here) {
-    var b = document.createElement('button'); b.className = 'done-btn'; b.type = 'button';
-    var label = function () { b.textContent = done[here] ? '✓ Hecha' : 'Marcar como hecha'; b.classList.toggle('on', !!done[here]); };
-    b.onclick = function () { if (done[here]) delete done[here]; else done[here] = 1; save(done); label(); paint(); };
-    label(); var pn = document.querySelector('.pn'); if (pn) pn.parentNode.insertBefore(b, pn);
+  // progreso e insignias: DATOS viene de js/datos.js
+  var A = window.DATOS ? DATOS.act : {}, B = window.DATOS ? DATOS.ins : [];
+  function total(c) { var n = 0; for (var k in A) if (c === '*' || A[k][0] === c || (c === 'kit' && A[k][1])) n++; return n; }
+  function hechas(c) { var n = 0; for (var k in A) if (done[k] && (c === '*' || A[k][0] === c || (c === 'kit' && A[k][1]))) n++; return n; }
+  function meta(b) { return b.n || total(b.c); }
+  function ganadas() { return B.filter(function (b) { return hechas(b.c) >= meta(b); }); }
+  function contador() {
+    var m = document.querySelector('.marcador'); if (!m) return;
+    m.querySelector('b').textContent = ganadas().length; m.setAttribute('aria-label', 'Insignias: ' + ganadas().length + ' de ' + B.length + '. Actividades hechas: ' + hechas('*'));
   }
+  function aviso(svg, d) {
+    var v = document.querySelector('.aviso-ins'), a = document.createElement('div'); if (v) v.remove();
+    a.className = 'aviso-ins'; a.setAttribute('role', 'status');
+    a.innerHTML = svg + '<span><b></b><a href="' + (document.documentElement.getAttribute('data-raiz') || '') + 'insignias.html">Ver mis insignias</a></span><button type="button" aria-label="Cerrar">✕</button>';
+    a.querySelector('b').textContent = d; a.querySelector('button').onclick = function () { a.remove(); };
+    document.body.appendChild(a); setTimeout(function () { a.remove(); }, 9000);
+  }
+  var here = slugOf(location.pathname);
+  if (document.querySelector('.ficha') && A[here]) {
+    var bs = [0, 1].map(function (q) {
+      var b = document.createElement('button'); b.className = 'done-btn' + (q ? ' abajo' : ''); b.type = 'button';
+      b.onclick = function () {
+        var antes = ganadas(); if (done[here]) delete done[here]; else done[here] = 1; save(done); label(); paint(); contador();
+        var g = ganadas().filter(function (x) { return antes.indexOf(x) < 0; });
+        if (g.length) aviso(g[g.length - 1].svg, (g.length > 1 ? 'Nuevas insignias: ' : 'Nueva insignia: ') + g.map(function (x) { return x.t; }).join(' y '));
+      };
+      return b;
+    });
+    var label = function () { bs.forEach(function (b) { b.textContent = done[here] ? '✓ Hecha' : 'Marcar como hecha'; b.classList.toggle('on', !!done[here]); b.setAttribute('aria-pressed', !!done[here]); }); };
+    label(); document.querySelector('.ficha').appendChild(bs[0]); var pn = document.querySelector('.pn'); if (pn) pn.parentNode.insertBefore(bs[1], pn);
+  }
+  document.addEventListener('click', function (ev) {
+    var p = ev.target.closest('.paso-n'); if (!p) return;
+    var on = p.parentNode.classList.toggle('listo'); p.setAttribute('aria-pressed', on); p.textContent = on ? '✓' : [].indexOf.call(p.parentNode.parentNode.children, p.parentNode) + 1;
+  });
+  // página de insignias
+  function insignias() {
+    var g = document.querySelector('.ins-g'); if (!g) return;
+    var n = hechas('*'), t = total('*'); document.querySelector('.ins-n').textContent = n + ' de ' + t + ' actividades hechas · ' + ganadas().length + ' de ' + B.length + ' insignias';
+    document.querySelector('.ins-b i').style.width = (100 * n / t) + '%';
+    g.querySelectorAll('li').forEach(function (li, i) { var b = B[i], h = Math.min(hechas(b.c), meta(b)), ok = h >= meta(b); li.classList.toggle('ok', ok); li.querySelector('small').textContent = ok ? 'Conseguida' : h + ' de ' + meta(b); });
+    document.querySelector('.dip-t').textContent = 'ha completado ' + n + (n === 1 ? ' actividad' : ' actividades') + ' de Descifrando CoCube';
+    document.querySelector('.dip-i').innerHTML = ganadas().map(function (b) { return '<span>' + b.svg + b.t + '</span>'; }).join('');
+  }
+  if (document.querySelector('.ins-g')) {
+    var nom = document.querySelector('#dip-nombre'); nom.oninput = function () { document.querySelector('.dip-n').textContent = nom.value || 'Nombre'; };
+    document.querySelector('[data-i=imp]').onclick = function () { window.print(); };
+    document.querySelector('[data-i=cero]').onclick = function () { if (confirm('¿Borrar todas las actividades marcadas en este navegador?')) { done = {}; save(done); paint(); contador(); insignias(); } };
+    document.querySelector('[data-i=baja]').onclick = function () {
+      var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify({descifrandoCoCube: Object.keys(done)})], {type: 'application/json'})); l.download = 'progreso-cocube.json'; l.click();
+    };
+    document.querySelector('#ins-sube').onchange = function () {
+      var f = this.files[0], m = document.querySelector('.ins-m'); if (!f) return; var r = new FileReader();
+      r.onload = function () {
+        try {
+          var d = JSON.parse(r.result).descifrandoCoCube, k = 0; d.forEach(function (x) { if (A[x]) { done[x] = 1; k++; } });
+          save(done); paint(); contador(); insignias(); m.textContent = 'Progreso recuperado: ' + k + (k === 1 ? ' actividad.' : ' actividades.');
+        } catch (e) { m.textContent = 'Ese archivo no es un progreso de esta web.'; }
+      };
+      r.readAsText(f); this.value = '';
+    };
+  }
+  // buscador de actividades
+  var F = document.querySelector('.filtros');
+  if (F) {
+    var cs = [].slice.call(document.querySelectorAll('.lista-act .card')), txt = F.querySelector('input'), sel = {};
+    var llano = function (x) { return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+    var filtra = function () {
+      var n = 0, q = llano(txt.value.trim());
+      cs.forEach(function (c) {
+        var ok = !q || llano(c.textContent).indexOf(q) >= 0, s = slugOf(c.getAttribute('href'));
+        for (var k in sel) {
+          if (!sel[k]) continue;
+          if (k === 'hecha' ? (sel[k] === 'si') !== !!done[s] : k === 'min' ? +c.dataset.min > +sel[k] : c.dataset[k] !== sel[k]) ok = false;
+        }
+        c.hidden = !ok; if (ok) n++;
+      });
+      F.querySelector('.cuantas').textContent = n + (n === 1 ? ' actividad' : ' actividades'); document.querySelector('.ninguna').hidden = n > 0;
+      F.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', sel[b.dataset.f] === b.dataset.v); });
+      F.querySelectorAll('select').forEach(function (x) { x.value = sel[x.name] || ''; });
+      var u = Object.keys(sel).filter(function (k) { return sel[k]; }).map(function (k) { return k + '=' + encodeURIComponent(sel[k]); }).join('&');
+      try { history.replaceState(null, '', location.pathname + (u ? '?' + u : '')); } catch (e) {}
+    };
+    new URLSearchParams(location.search).forEach(function (v, k) { if (['edad', 'tipo', 'mat', 'mod', 'min', 'hecha'].indexOf(k) >= 0) sel[k] = v; });
+    F.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-f]'); if (b) { sel[b.dataset.f] = sel[b.dataset.f] === b.dataset.v ? '' : b.dataset.v; filtra(); }
+      if (ev.target.closest('.limpia')) { sel = {}; txt.value = ''; filtra(); }
+    });
+    F.addEventListener('change', function (ev) { if (ev.target.tagName === 'SELECT') { sel[ev.target.name] = ev.target.value; filtra(); } });
+    txt.oninput = filtra; filtra();
+  }
+  contador(); insignias();
   // pestañas de editor (se recuerda la elección)
   var pref = null; try { pref = localStorage.getItem(ED); } catch (e) {}
   function activate(tabs, t) {
@@ -112,15 +196,16 @@ var AQR=(function(){
   var main = document.querySelector('main'); if (!main || !document.querySelector('.with-side')) return;
   var h1 = main.querySelector('h1'); if (!h1) return;
   function slidesFromPage() {
-    var out = [], obj = main.querySelector('.objetivo');
+    var out = [], obj = main.querySelector('.objetivo'), mt = main.querySelector('.materiales');
     if (main.querySelector('.ficha')) {
-      out.push({t: h1.textContent, h: (main.querySelector('.ficha') ? main.querySelector('.ficha').outerHTML : '') + (obj ? obj.outerHTML : '')});
+      out.push({t: h1.textContent, h: (main.querySelector('.ficha') ? main.querySelector('.ficha').outerHTML : '') + (obj ? obj.outerHTML : '') + (mt ? mt.outerHTML : '')});
     }
     // trocear por h2: cada sección es una diapositiva
     var cur = null;
     [].slice.call(main.children).forEach(function (el) {
-      if (el.matches('.crumbs,h1,.ficha,.objetivo,.pn,.done-btn,.necesitas,details.sim')) return;
+      if (el.matches('.crumbs,h1,.cab,.led,.amplia,.ficha,.objetivo,.pn,.done-btn,.proy-btn,.materiales,details.sim')) return;
       if (el.tagName === 'H2') { cur = {t: el.textContent, h: ''}; out.push(cur); return; }
+      if (el.matches('.reto')) { out.push({t: el.querySelector('h2').textContent, h: el.querySelector('.guia').outerHTML}); cur = null; return; }
       if (el.matches('details.ayuda')) {
         var sum = el.querySelector('summary').textContent.trim(), c = el.cloneNode(true);
         c.querySelector('summary').remove(); c.querySelectorAll('.tab-panel:not(.on),.tab-bar,.hint').forEach(function (x) { x.remove(); });

@@ -12,8 +12,8 @@ La función de este repositorio es recopilar actividades, retos, talleres y tape
 - **Conoce MicroBlocks**: la ventana del programa, las bibliotecas y cómo guardar.
 - **Comenzamos**: 33 actividades que se hacen con el kit inicial y su tapete.
 - **Practicamos**: 20 juegos y retos por equipos.
-- **Modo experto**: 13 retos con sensores, pinza, luces, micro:bit e internet.
-- **Talleres**: dos guiones de una hora y una secuencia de seis sesiones.
+- **Modo experto**: 15 retos con sensores, pinza, luces, micro:bit, internet e inteligencia artificial.
+- **Talleres**: dos talleres de una hora, paso a paso.
 - **Tapetes**: seis dibujos en A3 para colocar debajo del tapete transparente de CoCube.
 - **Para saber más**: fundamentos técnicos, cuidados del robot, problemas frecuentes y créditos.
 

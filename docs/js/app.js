@@ -20,26 +20,34 @@
     var m = document.querySelector('.marcador'); if (!m) return;
     m.querySelector('b').textContent = ganadas().length; m.setAttribute('aria-label', 'Insignias: ' + ganadas().length + ' de ' + B.length + '. Actividades hechas: ' + hechas('*'));
   }
-  function aviso(svg, d) {
+  function aviso(svg, d, ir) {
     var v = document.querySelector('.aviso-ins'), a = document.createElement('div'); if (v) v.remove();
     a.className = 'aviso-ins'; a.setAttribute('role', 'status');
     a.innerHTML = svg + '<span><b></b><a href="' + (document.documentElement.getAttribute('data-raiz') || '') + 'insignias.html">Ver mis insignias</a></span><button type="button" aria-label="Cerrar">✕</button>';
+    if (ir) { var s = document.createElement('a'); s.className = 'sig-av'; s.href = ir; s.textContent = 'Siguiente →'; a.querySelector('span').appendChild(s); }
     a.querySelector('b').textContent = d; a.querySelector('button').onclick = function () { a.remove(); };
     document.body.appendChild(a); setTimeout(function () { a.remove(); }, 9000);
   }
   var here = slugOf(location.pathname);
+  if (document.querySelector('.ruta')) try { sessionStorage.setItem('cocube-ruta', '1'); } catch (x) {}
   if (document.querySelector('.ficha') && A[here]) {
     var bs = [0, 1].map(function (q) {
       var b = document.createElement('button'); b.className = 'done-btn' + (q ? ' abajo' : ''); b.type = 'button';
       b.onclick = function () {
         var antes = ganadas(); if (done[here]) delete done[here]; else done[here] = 1; save(done); label(); paint(); contador();
         var g = ganadas().filter(function (x) { return antes.indexOf(x) < 0; });
-        if (g.length) aviso(g[g.length - 1].svg, (g.length > 1 ? 'Nuevas insignias: ' : 'Nueva insignia: ') + g.map(function (x) { return x.t; }).join(' y '));
+        if (done[here] && !g.length) aviso('', '¡Hecha! Llevas ' + hechas('*') + '.', ir);
+        if (g.length) aviso(g[g.length - 1].svg, (g.length > 1 ? 'Nuevas insignias: ' : 'Nueva insignia: ') + g.map(function (x) { return x.t; }).join(' y '), ir);
       };
       return b;
     });
-    var label = function () { bs.forEach(function (b) { b.textContent = done[here] ? '✓ Hecha' : 'Marcar como hecha'; b.classList.toggle('on', !!done[here]); b.setAttribute('aria-pressed', !!done[here]); }); };
-    label(); document.querySelector('.ficha').appendChild(bs[0]); var pn = document.querySelector('.pn'); if (pn) pn.parentNode.insertBefore(bs[1], pn);
+    // siguiente paso: la ruta de «Empieza aquí», si se ha entrado por ella, o la página siguiente
+    var RUTA = ['hola', 'dos-caras', 'primer-paseo', 'adivina-casilla', 've-a-casa'], en = false, sg = document.querySelector('.pn-next');
+    try { en = sessionStorage.getItem('cocube-ruta') === '1'; } catch (x) {}
+    var ir = en && RUTA.indexOf(here) >= 0 && RUTA.indexOf(here) < 4 ? RUTA[RUTA.indexOf(here) + 1] + '.html' : sg ? sg.getAttribute('href') : '';
+    var nx = document.createElement('a'); nx.className = 'sigue'; nx.href = ir; nx.textContent = 'Siguiente →';
+    var label = function () { nx.hidden = !done[here] || !ir; bs.forEach(function (b) { b.textContent = done[here] ? '✓ Hecha' : 'Marcar como hecha'; b.classList.toggle('on', !!done[here]); b.setAttribute('aria-pressed', !!done[here]); }); };
+    label(); document.querySelector('.ficha').appendChild(bs[0]); var pn = document.querySelector('.pn'); if (pn) { pn.parentNode.insertBefore(bs[1], pn); pn.parentNode.insertBefore(nx, pn); }
   }
   document.addEventListener('click', function (ev) {
     var p = ev.target.closest('.paso-n'); if (!p) return;
@@ -203,7 +211,7 @@ var AQR=(function(){
     // trocear por h2: cada sección es una diapositiva
     var cur = null;
     [].slice.call(main.children).forEach(function (el) {
-      if (el.matches('.crumbs,h1,.cab,.led,.amplia,.ficha,.objetivo,.pn,.done-btn,.proy-btn,.materiales,details.sim')) return;
+      if (el.matches('.crumbs,h1,.cab,.led,.amplia,.ficha,.objetivo,.pn,.done-btn,.sigue,.arranca,.proy-btn,.materiales,details.sim')) return;
       if (el.tagName === 'H2') { cur = {t: el.textContent, h: ''}; out.push(cur); return; }
       if (el.matches('.reto')) { out.push({t: el.querySelector('h2').textContent, h: el.querySelector('.guia').outerHTML}); cur = null; return; }
       if (el.matches('details.ayuda')) {

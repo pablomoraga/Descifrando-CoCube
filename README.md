@@ -1,4 +1,4 @@
-# Descifrando CoCube
+# Descifrando CoCube <img src="docs/img/sonrisa.svg" alt="" width="34">
 
 Material fácil de usar para talleres y para el aula con el robot CoCube.
 

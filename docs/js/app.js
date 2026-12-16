@@ -49,6 +49,17 @@
     var label = function () { nx.hidden = !done[here] || !ir; bs.forEach(function (b) { b.textContent = done[here] ? '✓ Hecha' : 'Marcar como hecha'; b.classList.toggle('on', !!done[here]); b.setAttribute('aria-pressed', !!done[here]); }); };
     label(); document.querySelector('.ficha').appendChild(bs[0]); var pn = document.querySelector('.pn'); if (pn) { pn.parentNode.insertBefore(bs[1], pn); pn.parentNode.insertBefore(nx, pn); }
   }
+  // flecha para abrir o cerrar los bloques de todos los pasos; al imprimir salen abiertos
+  document.querySelectorAll('.guia').forEach(function (g) {
+    var d = [].slice.call(g.querySelectorAll('.paso-b')); if (d.length < 2) return;
+    var t = document.createElement('button'); t.type = 'button'; t.className = 'ver-todos';
+    var pon = function () { var on = d.every(function (x) { return x.open; }); t.classList.toggle('on', on); t.textContent = on ? 'Ocultar todos' : 'Mostrar todos'; t.setAttribute('aria-expanded', on); };
+    t.onclick = function () { var on = !t.classList.contains('on'); d.forEach(function (x) { x.open = on; }); pon(); };
+    d.forEach(function (x) { x.addEventListener('toggle', pon); }); pon(); g.parentNode.insertBefore(t, g);
+  });
+  var cerrados = [];
+  window.addEventListener('beforeprint', function () { cerrados = [].slice.call(document.querySelectorAll('.paso-b:not([open])')); cerrados.forEach(function (x) { x.open = true; }); });
+  window.addEventListener('afterprint', function () { cerrados.forEach(function (x) { x.open = false; }); });
   document.addEventListener('click', function (ev) {
     var p = ev.target.closest('.paso-n'); if (!p) return;
     var on = p.parentNode.classList.toggle('listo'); p.setAttribute('aria-pressed', on); p.textContent = on ? '✓' : [].indexOf.call(p.parentNode.parentNode.children, p.parentNode) + 1;
@@ -211,7 +222,7 @@ var AQR=(function(){
     // trocear por h2: cada sección es una diapositiva
     var cur = null;
     [].slice.call(main.children).forEach(function (el) {
-      if (el.matches('.crumbs,h1,.cab,.led,.amplia,.ficha,.objetivo,.pn,.done-btn,.sigue,.arranca,.proy-btn,.materiales,details.sim')) return;
+      if (el.matches('.crumbs,h1,.cab,.led,.amplia,.ficha,.objetivo,.pn,.done-btn,.sigue,.ver-todos,.arranca,.proy-btn,.materiales,details.sim')) return;
       if (el.tagName === 'H2') { cur = {t: el.textContent, h: ''}; out.push(cur); return; }
       if (el.matches('.reto')) { out.push({t: el.querySelector('h2').textContent, h: el.querySelector('.guia').outerHTML}); cur = null; return; }
       if (el.matches('details.ayuda')) {
@@ -234,7 +245,7 @@ var AQR=(function(){
     M.querySelector('.proy-t').textContent = s.t;
     M.querySelector('.proy-n').textContent = (i + 1) + ' / ' + S.length;
     var body = M.querySelector('.proy-body'); body.innerHTML = s.h; body.scrollTop = 0;
-    body.querySelectorAll('details').forEach(function (d) { d.open = true; });
+    body.querySelectorAll('details:not(.paso-b)').forEach(function (d) { d.open = true; });
   }
   function open() {
     S = slidesFromPage(); if (!S.length) return; i = 0;

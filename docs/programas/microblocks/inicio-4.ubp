@@ -447,6 +447,103 @@ to rgb_to_color r g b {
 }
 
 
+module 'BLE Radio' Comm
+author MicroBlocks
+version 1 1
+description 'This library supports easy message exchange among boards that support Bluetooth Low Energy (BLE).
+
+A message can contain a string, a number, or both. Messages are received by all boards in the same BLE radio group as the sender.
+
+This library is similar to the Radio library, but messages are sent via BLE advertisements instead of the Nordic radio system.
+'
+variables _bleRadio_lastNumber _bleRadio_lastString
+
+  spec ' ' 'bleRadio_sendNumber' 'ble send number _' 'num' 123
+  spec ' ' 'bleRadio_sendString' 'ble send string _' 'str' 'Hello!'
+  spec ' ' 'bleRadio_sendPair' 'ble send pair _ = _' 'str num' 'light' 10
+  space
+  spec 'r' 'bleRadio_messageReceived' 'ble message received?'
+  spec 'r' 'bleRadio_receivedInteger' 'ble last number'
+  spec 'r' 'bleRadio_receivedString' 'ble last string'
+  space
+  spec ' ' '[ble:radioSetGroup]' 'ble set group _ (0-255)' 'num' 0
+
+to bleRadio_messageReceived {
+  local 'msg' ('[ble:radioReceive]')
+  if ((size msg) < 4) {
+    return (booleanConstant false)
+  }
+  _bleRadio_lastNumber = ((at 1 msg) | (((at 2 msg) << 8) | (((at 3 msg) << 16) | ((at 4 msg) << 24))))
+  local 'highByte' (at 4 msg)
+  if (and (64 <= highByte) (highByte <= 127)) {
+    _bleRadio_lastNumber = 'out of range number (positve)'
+  }
+  if (and (128 <= highByte) (highByte <= 191)) {
+    _bleRadio_lastNumber = 'out of range number (negative)'
+  }
+  _bleRadio_lastString = ('[data:join]' '' ('[data:copyFromTo]' msg 5))
+  return (booleanConstant true)
+}
+
+to bleRadio_receivedInteger {
+  return _bleRadio_lastNumber
+}
+
+to bleRadio_receivedString {
+  if (_bleRadio_lastString == 0) {_bleRadio_lastString = ''}
+  return _bleRadio_lastString
+}
+
+to bleRadio_sendNumber n {
+  bleRadio_sendPair '' n
+}
+
+to bleRadio_sendPair s n {
+  local 'msg' ('[data:newByteArray]' 4)
+  comment 'MicroBlocks BLE Radio message format:
+    MicroBlocks integer (4 bytes, LSB first)
+    string (UTF8, variable length)'
+  atPut 1 msg (n & 255)
+  atPut 2 msg ((n >> 8) & 255)
+  atPut 3 msg ((n >> 16) & 255)
+  atPut 4 msg ((n >> 24) & 255)
+  msg = ('[data:join]' msg ('[data:asByteArray]' s))
+  '[ble:radioStartBeam]' msg
+  waitMillis 500
+  '[ble:radioStopBeam]'
+}
+
+to bleRadio_sendString s {
+  bleRadio_sendPair s 0
+}
+
+
+module 'Basic Sensors' Input
+author MicroBlocks
+version 1 2
+description 'Provides blocks to read tilt in the three axes, acceleration, temperature and light level. Many boards come with this particular set of sensors, such as the micro:bit, the Circuit Playground Express, the Calliope or the Citilab ED1.'
+tags tilt acceleration light sensor
+choices accelerometerRange '1' '2' '4' '8'
+
+	// Sensing primitives for the BBC micro:bit, Calliope mini, Citilab ED1, and AdaFruit
+	// Circuit Playground Express. These boards all have accelerometers and use various
+	// techniques to sense temperature and light.
+
+	spec 'r' '[sensors:tiltX]'			'tilt x'
+	spec 'r' '[sensors:tiltY]'			'tilt y'
+	spec 'r' '[sensors:tiltZ]'			'tilt z'
+	spec 'r' '[sensors:acceleration]'	'acceleration'
+	spec 'r' '[display:lightLevel]'		'light level'
+	spec 'r' '[sensors:temperature]'	'temperature (°C)'
+	spec 'r' '[sensors:magneticField]'	'magnetic field'
+	advanced
+	spec ' ' 'setAccelRange'			'set acceleration range _ g = 100' 'menu.accelerometerRange' '1'
+
+to setAccelRange n {
+	'[sensors:setAccelerometerRange]' (0 + n)
+}
+
+
 module CoCube
 author 'Liang Shuai'
 version 2 24
@@ -1170,74 +1267,6 @@ to 'ccmodule_tracker on white' which {
   } else {
     return ('[data:convertType]' (1 & ((at 1 var) >> (8 - which))) 'boolean')
   }
-}
-
-
-module 'ESP Now' Comm
-author MicroBlocks
-version 1 3
-description 'Support for ESP Now peer-to-peer messaging for ESP boards.
-Unencrypted messages are broadcast to all peers within range, so pairing is not necessary and there is no limit to the number of peers.
-
-Delivery is unreliable; messages may be lost, especially when there is a lot of other WiFi and Bluetooth traffic in the 2.4 GHz band. The best channel is one without much traffic.
-
-The "pair" blocks provide functionality similar to the various Radio Libraries with data transported via ESP Now messages.
-
-When using WiFi and ESP Now at the same time, the ESP32 forces ESP Now to use the same channel as WiFi. The ESP8266 allows ESP Now and WiFi to use different channels.
-'
-variables _espNow_lastNumber _espNow_lastString
-
-  spec ' ' 'espNow_send_pair' 'espNow send pair _ = _' 'str num' 'light' 10
-  spec 'r' 'espNow_receive_pair' 'espNow pair received?'
-  spec 'r' 'espNow_last_number' 'espNow last number'
-  spec 'r' 'espNow_last_string' 'espNow last string'
-  space
-  spec ' ' '[net:ESPNowSetGroup]' 'espNow set group _ (0-255)' 'num' 0
-  spec 'r' '[net:ESPNowGroup]' 'espNow group'
-  space
-  advanced
-  spec ' ' 'espNow_send' 'espNow send raw _' 'str' 'Hello, ESP Now!'
-  spec 'r' '[net:ESPNowReceive]' 'espNow receive raw'
-  space
-  spec ' ' '[net:ESPNowSetChannel]' 'espNow set channel _' 'menu.range:1-13' 1
-  spec 'r' '[net:ESPNowChannel]' 'espNow channel'
-
-to espNow_last_number {
-  return _espNow_lastNumber
-}
-
-to espNow_last_string {
-  return _espNow_lastString
-}
-
-to espNow_receive_pair {
-  comment 'Format of ESP Now "pair" messages:
-	tag: ''NOW'' (3 bytes)
-	separator: |
-	number n as String (variable length)
-	separator: |
-	string data s (variable length)
-Messages that are not in this format are discarded.'
-  local 'msg' ('[net:ESPNowReceive]')
-  if (or ((size msg) < 5) ('NOW' != ('[data:copyFromTo]' msg 1 3))) {
-    return (booleanConstant false)
-  }
-  local 'parts' ('[data:split]' msg '|')
-  if ((size parts) != 3) {
-    return (booleanConstant false)
-  }
-  _espNow_lastNumber = ('[data:convertType]' (at 2 parts) 'number')
-  _espNow_lastString = (at 3 parts)
-  return (booleanConstant true)
-}
-
-to espNow_send msg {
-  comment 'Send an uninterpreted string via ESP Now. Allows users to define their own protocols.'
-  '[net:ESPNowSend]' ('[data:convertType]' msg 'string')
-}
-
-to espNow_send_pair s n {
-  espNow_send ('[data:join]' 'NOW' '|' ('[data:toString]' n) '|' s)
 }
 
 

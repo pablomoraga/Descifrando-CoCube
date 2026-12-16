@@ -11,7 +11,7 @@
   P.reset = function () {
     var o = this.o; this.t = 0; this.vars = {}; this.tasks = []; this.run0 = {}; this.l = this.r = 0; this.msg = ''; this.t0 = 0; this.freq = 0;
     this.x = o.x == null ? 150 : o.x; this.y = o.y == null ? 100 : o.y; this.a = o.a || 0; this.mat = !!o.mat; this.alto = false; this.stopId = 0;
-    this.scr = []; this.say = ''; this.neo = null; this.grip = 0; this.log = []; this.btn = {}; this.asr = 0; this.gest = ''; this.error = null;
+    this.scr = []; this.say = ''; this.neo = null; this.grip = 0; this.log = []; this.btn = {}; this.asr = 0; this.gest = ''; this.req = ''; this.error = null;
   };
   P.onMat = function () { return this.mat && !this.alto && this.x >= 0 && this.x <= 300 && this.y >= 0 && this.y <= 200; };
   P.note = function (k, v) { this.log.push([Math.round(this.t), k, v]); if (this.log.length > 4000) this.log.shift(); };
@@ -71,6 +71,9 @@
       case 'colorSwatch': case 'makeColor': return (I(1) << 16) | (I(2) << 8) | I(3);
       case 'randomColor': return Math.floor(S.rnd() * 0xffffff);
       case '[misc:hsvColor]': var H = norm(I(1)) / 60, s = I(2) / 100, V = I(3) / 100, f = function (k) { k = (k + H) % 6; return Math.round(255 * (V - V * s * Math.max(0, Math.min(k, 4 - k, 1)))); }; return (f(5) << 16) | (f(3) << 8) | f(1);
+      // wifi y servidor web: la petición la pone el mando de la página
+      case '[net:httpServerGetRequest]': var rq = S.req; S.req = ''; return rq;
+      case 'path of request': return String(e(1)); case 'getIPAddress': return '192.168.4.1';
       case '[data:makeList]': return n.slice(1).map(function (z) { return S.ev(z, L); });
       case 'at': var i = e(1), l = e(2); i = i === 'last' ? l.length : i === 'random' ? 1 + Math.floor(S.rnd() * l.length) : i; if (i < 1 || i > l.length) throw 'elemento ' + i + ' fuera de la lista'; return l[i - 1];
       case 'size': return e(1).length;
@@ -169,6 +172,8 @@
       case 'ccmodule_set all NeoPixels color': k = S.col(e(1)); S.neo = Array(48).fill(k); return;
       case 'ccmodule_clear NeoPixels': S.neo = Array(48).fill('#111'); return;
       case 'setNeoPixelColor': k = e(1); if (k < 1 || k > 48) throw 'NeoPíxel ' + k; S.neo[k - 1] = S.col(e(2)); return;
+      case 'wifiCreateHotspot': S.note('wifi', e(1)); yield 500; return;
+      case '[net:respondToHttpRequest]': S.note('web', 'responde'); yield 5; return;
       case 'ccmodule_ASR play command': S.note('voz', e(1)); return;
     }
     throw 'SIN_SIMULAR ' + op;
@@ -196,10 +201,12 @@
     var mods = {tof: '<label>Distancia <input type="range" data-s="tof" min="10" max="600" value="300"><output>300</output> mm</label>', luz: '<label>Luz <input type="range" data-s="luz" min="0" max="800" value="300"><output>300</output></label>',
       gestos: [['up','arriba'],['down','abajo'],['left','izquierda'],['right','derecha'],['clockwise','círculo']].map(function (g) { return '<button data-g="' + g[0] + '">Mano: ' + g[1] + '</button>'; }).join(''),
       voz: (d.voz || []).map(function (v) { return '<button data-v="' + v[0] + '">«' + v[1] + '»</button>'; }).join('')};
+    var mandos = {teclas: [['w', 'W ↑'], ['a', 'A ←'], ['s', 'S ↓'], ['d', 'D →']].map(function (g) { return '<button data-k="' + g[0] + '">' + g[1] + '</button>'; }).join(''),
+      web: ['adelante', 'izquierda', 'derecha', 'atras'].map(function (g) { return '<button data-w="/' + g + '">' + g.toUpperCase() + '</button>'; }).join('')};
     box.insertAdjacentHTML('beforeend', '<div class="sm-g"><div class="sm-mat' + (d.img ? '' : ' sm-mesa') + '">' + (d.img ? '<img src="' + d.img + '" alt="Tapete" draggable="false">' : '<span>Mesa</span>') +
       '<canvas class="sm-ras" width="900" height="600"></canvas><div class="sm-rob" title="Arrástrame"><i></i><i></i><b></b><canvas width="120" height="120"></canvas></div></div>' +
       '<div class="sm-p"><canvas class="sm-scr" width="240" height="240"></canvas><div class="sm-neo" hidden></div><div class="sm-di" hidden></div></div></div>' +
-      '<div class="sm-c"><button class="sm-on" data-c="on">Encender</button><button data-b="A">Botón A</button><button data-b="B">Botón B</button><button data-b="A+B">A+B</button>' +
+      '<div class="sm-c"><button class="sm-on" data-c="on">Encender</button>' + (mandos[d.mando] || '<button data-b="A">Botón A</button><button data-b="B">Botón B</button><button data-b="A+B">A+B</button>') +
       '<button data-c="iz" title="Girar a mano">↺</button><button data-c="de" title="Girar a mano">↻</button><button data-c="son">Sonido: no</button>' + (d.mod && mods[d.mod] || '') + '</div><p class="sm-e"></p>');
     var mat = box.querySelector('.sm-mat'), rob = box.querySelector('.sm-rob'), big = box.querySelector('.sm-scr').getContext('2d'), peq = rob.querySelector('canvas').getContext('2d'), ras = box.querySelector('.sm-ras').getContext('2d'), est = box.querySelector('.sm-e');
     S.onMat = function () { return this.mat && (!this.alto || d.desliza) && this.x >= 0 && this.x <= 300 && this.y >= 0 && this.y <= 200; };
@@ -228,6 +235,14 @@
     var bot = box.querySelector('.sm-c');
     bot.addEventListener('pointerdown', function (ev) { var b = ev.target.closest('[data-b]'); if (!b) return; if (!on) enciende(); if (b.dataset.b.length === 1) S.btn[b.dataset.b] = true; S.press(b.dataset.b); });
     document.addEventListener('pointerup', function () { S.btn = {}; });
+    if (d.mando === 'teclas') {                                       // cada tecla envía su letra, y al soltarla la letra con «-up»
+      var bajas = {}, baja = function (k) { if (bajas[k]) return; bajas[k] = true; if (!on) enciende(); S.fire('whenBroadcastReceived', k); }, sube = function (k) { if (!bajas[k]) return; delete bajas[k]; S.fire('whenBroadcastReceived', k + '-up'); };
+      var todas = function () { Object.keys(bajas).forEach(sube); }, vale = function (ev) { return !ev.ctrlKey && !ev.metaKey && !ev.altKey && 'wasd'.indexOf(ev.key) >= 0 && ev.key.length === 1 && !/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName) && !(box.closest('details') && !box.closest('details').open); };
+      bot.addEventListener('pointerdown', function (ev) { var b = ev.target.closest('[data-k]'); if (b) baja(b.dataset.k); });
+      document.addEventListener('pointerup', todas); document.addEventListener('pointercancel', todas); G.addEventListener('blur', todas);
+      document.addEventListener('keydown', function (ev) { if (vale(ev)) baja(ev.key); }); document.addEventListener('keyup', function (ev) { if (ev.key) sube(ev.key); });
+    }
+    bot.addEventListener('click', function (ev) { var b = ev.target.closest('[data-w]'); if (!b) return; if (!on) enciende(); S.req = b.dataset.w; });
     bot.addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return; var c = b.dataset.c;
       if (c === 'on') enciende(); if (c === 'iz') S.a = norm(S.a + 30); if (c === 'de') S.a = norm(S.a - 30);

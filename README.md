@@ -11,10 +11,11 @@ La función de este repositorio es recopilar actividades, retos, talleres y tape
 - **Para empezar** y **Conoce CoCube**: conectar el robot, sus partes y sus módulos.
 - **Conoce MicroBlocks**: la ventana del programa, las bibliotecas y cómo guardar.
 - **Comenzamos**: 33 actividades que se hacen con el kit inicial y su tapete.
-- **Practicamos**: 20 juegos y retos por equipos.
+- **Practicamos**: 23 juegos y retos por equipos.
+- **Señal perdida**: un juego de mesa para dos equipos. Una página web lleva las reglas y mueve dos CoCube por Bluetooth.
 - **Modo experto**: 17 retos con sensores, pinza, luces, mandos, micro:bit, internet e inteligencia artificial.
 - **Talleres**: dos talleres de una hora, paso a paso.
-- **Tapetes**: seis dibujos en A3 para colocar debajo del tapete transparente de CoCube.
+- **Tapetes**: ocho dibujos en A3 para colocar debajo del tapete transparente de CoCube.
 - **Para saber más**: fundamentos técnicos, cuidados del robot, problemas frecuentes y créditos.
 
 Cada actividad tiene objetivo, pistas, programa en MicroBlocks y ficha técnica para el profesorado. Muchas tienen también versión en Python.

@@ -11,7 +11,7 @@
   P.reset = function () {
     var o = this.o; this.t = 0; this.vars = {}; this.tasks = []; this.run0 = {}; this.l = this.r = 0; this.msg = ''; this.t0 = 0; this.freq = 0;
     this.x = o.x == null ? 150 : o.x; this.y = o.y == null ? 100 : o.y; this.a = o.a || 0; this.mat = !!o.mat; this.alto = false; this.stopId = 0;
-    this.scr = []; this.say = ''; this.neo = null; this.grip = 0; this.log = []; this.btn = {}; this.asr = 0; this.gest = ''; this.req = ''; this.error = null;
+    this.scr = []; this.say = ''; this.neo = null; this.grip = 0; this.log = []; this.btn = {}; this.asr = 0; this.gest = ''; this.req = ''; this.piezas = (o.piezas || []).map(function (p) { return p.slice(); }); this.error = null;
   };
   P.onMat = function () { return this.mat && !this.alto && this.x >= 0 && this.x <= 300 && this.y >= 0 && this.y <= 200; };
   P.note = function (k, v) { this.log.push([Math.round(this.t), k, v]); if (this.log.length > 4000) this.log.shift(); };
@@ -44,7 +44,15 @@
   P.phys = function (dt) {
     if (!this.l && !this.r) return;
     var v = (this.l + this.r) / 2 * KV * dt, w = (this.r - this.l) * KV / TR * dt; this.a = norm(this.a + w * R2);
-    this.x += v * Math.sin(this.a / R2); this.y += v * Math.cos(this.a / R2);
+    this.x += v * Math.sin(this.a / R2); this.y += v * Math.cos(this.a / R2); this.empuja();
+  };
+  P.empuja = function () {                                           // piezas dentro de la horquilla del arrastrador (28 unidades delante del robot)
+    var s = Math.sin(this.a / R2), c = Math.cos(this.a / R2), S = this;
+    this.piezas.forEach(function (p) {
+      var dx = p[0] - S.x, dy = p[1] - S.y, f = dx * s + dy * c, w = dx * c - dy * s;
+      if (f < 8 || f > 34 || Math.abs(w) > 11) return;
+      f = Math.max(28, f); w = Math.max(-.4, Math.min(.4, w)); p[0] = S.x + f * s + w * c; p[1] = S.y + f * c - w * s;
+    });
   };
   P.col = function (c) { return '#' + ('000000' + ((c || 0) & 0xffffff).toString(16)).slice(-6); };
   P.rnd = function () { return (this.o.rnd || Math.random)(); };
@@ -77,6 +85,7 @@
       case '[data:makeList]': return n.slice(1).map(function (z) { return S.ev(z, L); });
       case 'at': var i = e(1), l = e(2); i = i === 'last' ? l.length : i === 'random' ? 1 + Math.floor(S.rnd() * l.length) : i; if (i < 1 || i > l.length) throw 'elemento ' + i + ' fuera de la lista'; return l[i - 1];
       case 'size': return e(1).length;
+      case '[data:convertType]': var cv = e(1); return e(2) === 'number' ? parseInt(cv, 10) || 0 : e(2) === 'string' ? String(cv) : cv;
       case '[data:join]': return n.slice(1).map(function (z) { return String(S.ev(z, L)); }).join('');
       case 'CoCube position_X': return Math.round(S.x); case 'CoCube position_Y': return Math.round(S.y); case 'CoCube direction': return Math.round(S.a) % 360;
       case 'CoCube on the mat': return S.onMat(); case 'CoCube battery percentage': return S.sens.bat == null ? 80 : S.sens.bat;
@@ -197,11 +206,12 @@
   if (typeof document === 'undefined') return;
   var AC = null;
   function monta(box) {
-    var d = JSON.parse(box.querySelector('script').textContent), S = new Sim(d.prog, {x: d.x, y: d.y, a: d.a, mat: !!d.img}), raf = 0, last = 0, son = false, osc = null, gan = null, on = false;
+    var d = JSON.parse(box.querySelector('script').textContent), S = new Sim(d.prog, {x: d.x, y: d.y, a: d.a, mat: !!d.img, piezas: d.piezas}), raf = 0, last = 0, son = false, osc = null, gan = null, on = false;
     var mods = {tof: '<label>Distancia <input type="range" data-s="tof" min="10" max="600" value="300"><output>300</output> mm</label>', luz: '<label>Luz <input type="range" data-s="luz" min="0" max="800" value="300"><output>300</output></label>',
       gestos: [['up','arriba'],['down','abajo'],['left','izquierda'],['right','derecha'],['clockwise','círculo']].map(function (g) { return '<button data-g="' + g[0] + '">Mano: ' + g[1] + '</button>'; }).join(''),
       voz: (d.voz || []).map(function (v) { return '<button data-v="' + v[0] + '">«' + v[1] + '»</button>'; }).join('')};
     var mandos = {teclas: [['w', 'W ↑'], ['a', 'A ←'], ['s', 'S ↓'], ['d', 'D →']].map(function (g) { return '<button data-k="' + g[0] + '">' + g[1] + '</button>'; }).join(''),
+      senal: [['30037', 'Ir a A1'], ['150103', 'Ir a C2'], ['30169', 'Ir a A3'], ['recoge', 'Recoge'], ['pista', 'Pista'], ['barrera', 'Barrera'], ['falla', 'Falla'], ['gana', 'Gana']].map(function (g) { return '<button data-m="' + g[0] + '">' + g[1] + '</button>'; }).join(''),
       web: ['adelante', 'izquierda', 'derecha', 'atras'].map(function (g) { return '<button data-w="/' + g + '">' + g.toUpperCase() + '</button>'; }).join('')};
     box.insertAdjacentHTML('beforeend', '<div class="sm-g"><div class="sm-mat' + (d.img ? '' : ' sm-mesa') + '">' + (d.img ? '<img src="' + d.img + '" alt="Tapete" draggable="false">' : '<span>Mesa</span>') +
       '<canvas class="sm-ras" width="900" height="600"></canvas><div class="sm-rob" title="Arrástrame"><i></i><i></i><b></b><canvas width="120" height="120"></canvas></div></div>' +
@@ -209,8 +219,10 @@
       '<div class="sm-c"><button class="sm-on" data-c="on">Encender</button>' + (mandos[d.mando] || '<button data-b="A">Botón A</button><button data-b="B">Botón B</button><button data-b="A+B">A+B</button>') +
       '<button data-c="iz" title="Girar a mano">↺</button><button data-c="de" title="Girar a mano">↻</button><button data-c="son">Sonido: no</button>' + (d.mod && mods[d.mod] || '') + '</div><p class="sm-e"></p>');
     var mat = box.querySelector('.sm-mat'), rob = box.querySelector('.sm-rob'), big = box.querySelector('.sm-scr').getContext('2d'), peq = rob.querySelector('canvas').getContext('2d'), ras = box.querySelector('.sm-ras').getContext('2d'), est = box.querySelector('.sm-e');
+    var pz = (d.piezas || []).map(function (p) { var i = document.createElement('i'); i.className = 'sm-pz'; i.style.backgroundImage = 'url(' + d.img.replace(/[^/]*$/, 'organo_' + p[2] + '.svg') + ')'; mat.insertBefore(i, rob); return i; }); if (pz.length) rob.classList.add('arrastra');
     S.onMat = function () { return this.mat && (!this.alto || d.desliza) && this.x >= 0 && this.x <= 300 && this.y >= 0 && this.y <= 200; };
     function vista() {
+      pz.forEach(function (i, k) { i.style.left = S.piezas[k][0] / 3 + '%'; i.style.top = S.piezas[k][1] / 2 + '%'; });
       rob.style.left = S.x / 3 + '%'; rob.style.top = S.y / 2 + '%'; rob.style.transform = 'translate(-50%,-50%) rotate(' + (180 - S.a) + 'deg)' + (S.alto ? ' scale(1.15)' : '');
       Sim.pinta(big, S.scr); peq.save(); peq.scale(.5, .5); Sim.pinta(peq, S.scr); peq.restore(); rob.classList.toggle('abierta', S.grip > 20); rob.classList.toggle('pinza', d.mod === 'pinza');
       var n = box.querySelector('.sm-neo'); n.hidden = !S.neo; if (S.neo) { if (n.children.length !== 48) n.innerHTML = Array(49).join('<i></i>'); S.neo.forEach(function (c, i) { n.children[i].style.background = c; }); }
@@ -242,6 +254,7 @@
       document.addEventListener('pointerup', todas); document.addEventListener('pointercancel', todas); G.addEventListener('blur', todas);
       document.addEventListener('keydown', function (ev) { if (vale(ev)) baja(ev.key); }); document.addEventListener('keyup', function (ev) { if (ev.key) sube(ev.key); });
     }
+    bot.addEventListener('click', function (ev) { var b = ev.target.closest('[data-m]'); if (!b) return; if (!on) enciende(); S.msg = b.dataset.m; S.fire('whenBroadcastReceived', S.msg); });
     bot.addEventListener('click', function (ev) { var b = ev.target.closest('[data-w]'); if (!b) return; if (!on) enciende(); S.req = b.dataset.w; });
     bot.addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return; var c = b.dataset.c;

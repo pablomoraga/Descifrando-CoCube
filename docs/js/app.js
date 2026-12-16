@@ -276,4 +276,5 @@ var AQR=(function(){
   });
 })();
 
-
+/* Enlace a la portada «Cacharreo en el aula» (pablomoraga.github.io) */
+(function(){function f(){if(document.getElementById('pm-portada'))return;var a=document.createElement('a');a.id='pm-portada';a.href='https://pablomoraga.github.io/';a.textContent='\u2190 Cacharreo en el aula';a.title='M\u00e1s recursos de Pablo Moraga';a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;color:#123b52;border:2px solid #123b52;border-radius:999px;padding:6px 12px;font:700 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;box-shadow:3px 3px 0 #ffb627';var s=document.createElement('style');s.textContent='@media print{#pm-portada{display:none}}';document.head.appendChild(s);document.body.appendChild(a)}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',f)}else{f()}})();

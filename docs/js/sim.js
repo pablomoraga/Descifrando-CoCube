@@ -219,7 +219,7 @@
       '<div class="sm-c"><button class="sm-on" data-c="on">Encender</button>' + (mandos[d.mando] || '<button data-b="A">Botón A</button><button data-b="B">Botón B</button><button data-b="A+B">A+B</button>') +
       '<button data-c="iz" title="Girar a mano">↺</button><button data-c="de" title="Girar a mano">↻</button><button data-c="son">Sonido: no</button>' + (d.mod && mods[d.mod] || '') + '</div><p class="sm-e"></p>');
     var mat = box.querySelector('.sm-mat'), rob = box.querySelector('.sm-rob'), big = box.querySelector('.sm-scr').getContext('2d'), peq = rob.querySelector('canvas').getContext('2d'), ras = box.querySelector('.sm-ras').getContext('2d'), est = box.querySelector('.sm-e');
-    var pz = (d.piezas || []).map(function (p) { var i = document.createElement('i'); i.className = 'sm-pz'; i.style.backgroundImage = 'url(' + d.img.replace(/[^/]*$/, 'organo_' + p[2] + '.svg') + ')'; mat.insertBefore(i, rob); return i; }); if (pz.length) rob.classList.add('arrastra');
+    var pz = (d.piezas || []).map(function (p) { var i = document.createElement('i'); i.className = 'sm-pz'; i.style.backgroundImage = 'url(' + d.img.replace(/[^/]*$/, (p[2].indexOf('_') < 0 ? 'organo_' : '') + p[2] + '.svg') + ')'; mat.insertBefore(i, rob); return i; }); if (pz.length) rob.classList.add('arrastra');
     S.onMat = function () { return this.mat && (!this.alto || d.desliza) && this.x >= 0 && this.x <= 300 && this.y >= 0 && this.y <= 200; };
     function vista() {
       pz.forEach(function (i, k) { i.style.left = S.piezas[k][0] / 3 + '%'; i.style.top = S.piezas[k][1] / 2 + '%'; });

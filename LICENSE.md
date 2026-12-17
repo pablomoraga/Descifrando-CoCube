@@ -2,7 +2,7 @@
 
 ## Contenido propio
 
-Textos, actividades, programas, dibujos y tapetes: © Pablo Moraga, con licencia
+Textos, actividades, programas, dibujos y tapetes: © Pablo Moraga y Club Robótica Granada, con licencia
 [Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.es).
 
 ## Materiales de otras personas

@@ -1,5 +1,5 @@
 module main
-author 'Pablo Moraga'
+author 'Pablo Moraga y Club Robótica Granada'
 version 1 0 
 description 'El móvil es el mando'
 variables peticion ruta 

@@ -3,7 +3,7 @@
 ## Contenido propio
 
 Textos, actividades, programas, dibujos y tapetes: © Pablo Moraga, con licencia
-[Creative Commons Atribución-NoComercial 4.0 Internacional](https://creativecommons.org/licenses/by-nc/4.0/legalcode.es).
+[Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.es).
 
 ## Materiales de otras personas
 
@@ -14,6 +14,6 @@ Textos, actividades, programas, dibujos y tapetes: © Pablo Moraga, con licencia
 | Países vecinos en el mismo tapete | Natural Earth | Dominio público |
 | Tipografía VT323 de los títulos, reducida a los caracteres necesarios | The VT323 Project Authors | [SIL OFL 1.1](docs/fuentes/OFL.txt) |
 
-Las bibliotecas conservan su licencia: la restricción de uso no comercial no se aplica a ellas.
+Las bibliotecas conservan su licencia: las restricciones de uso no comercial y sin obras derivadas no se aplican a ellas.
 
 CoCube, MicroBlocks, micro:bit y los demás nombres pertenecen a sus titulares.

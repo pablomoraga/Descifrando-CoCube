@@ -31,6 +31,6 @@ Los programas se han revisado en el simulador. Los tiempos, las velocidades y el
 
 ## Autor y licencia
 
-Pablo Moraga. Contenidos con licencia [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es). Las bibliotecas de MicroBlocks incluidas en los programas `.ubp` tienen licencia MPL 2.0.
+Pablo Moraga. Contenidos con licencia [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Las bibliotecas de MicroBlocks incluidas en los programas `.ubp` tienen licencia MPL 2.0.
 
 Material independiente, sin relación comercial con los fabricantes de CoCube ni con MicroBlocks.

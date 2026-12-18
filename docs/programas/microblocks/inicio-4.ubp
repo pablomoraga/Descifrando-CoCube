@@ -447,103 +447,6 @@ to rgb_to_color r g b {
 }
 
 
-module 'BLE Radio' Comm
-author MicroBlocks
-version 1 1
-description 'This library supports easy message exchange among boards that support Bluetooth Low Energy (BLE).
-
-A message can contain a string, a number, or both. Messages are received by all boards in the same BLE radio group as the sender.
-
-This library is similar to the Radio library, but messages are sent via BLE advertisements instead of the Nordic radio system.
-'
-variables _bleRadio_lastNumber _bleRadio_lastString
-
-  spec ' ' 'bleRadio_sendNumber' 'ble send number _' 'num' 123
-  spec ' ' 'bleRadio_sendString' 'ble send string _' 'str' 'Hello!'
-  spec ' ' 'bleRadio_sendPair' 'ble send pair _ = _' 'str num' 'light' 10
-  space
-  spec 'r' 'bleRadio_messageReceived' 'ble message received?'
-  spec 'r' 'bleRadio_receivedInteger' 'ble last number'
-  spec 'r' 'bleRadio_receivedString' 'ble last string'
-  space
-  spec ' ' '[ble:radioSetGroup]' 'ble set group _ (0-255)' 'num' 0
-
-to bleRadio_messageReceived {
-  local 'msg' ('[ble:radioReceive]')
-  if ((size msg) < 4) {
-    return (booleanConstant false)
-  }
-  _bleRadio_lastNumber = ((at 1 msg) | (((at 2 msg) << 8) | (((at 3 msg) << 16) | ((at 4 msg) << 24))))
-  local 'highByte' (at 4 msg)
-  if (and (64 <= highByte) (highByte <= 127)) {
-    _bleRadio_lastNumber = 'out of range number (positve)'
-  }
-  if (and (128 <= highByte) (highByte <= 191)) {
-    _bleRadio_lastNumber = 'out of range number (negative)'
-  }
-  _bleRadio_lastString = ('[data:join]' '' ('[data:copyFromTo]' msg 5))
-  return (booleanConstant true)
-}
-
-to bleRadio_receivedInteger {
-  return _bleRadio_lastNumber
-}
-
-to bleRadio_receivedString {
-  if (_bleRadio_lastString == 0) {_bleRadio_lastString = ''}
-  return _bleRadio_lastString
-}
-
-to bleRadio_sendNumber n {
-  bleRadio_sendPair '' n
-}
-
-to bleRadio_sendPair s n {
-  local 'msg' ('[data:newByteArray]' 4)
-  comment 'MicroBlocks BLE Radio message format:
-    MicroBlocks integer (4 bytes, LSB first)
-    string (UTF8, variable length)'
-  atPut 1 msg (n & 255)
-  atPut 2 msg ((n >> 8) & 255)
-  atPut 3 msg ((n >> 16) & 255)
-  atPut 4 msg ((n >> 24) & 255)
-  msg = ('[data:join]' msg ('[data:asByteArray]' s))
-  '[ble:radioStartBeam]' msg
-  waitMillis 500
-  '[ble:radioStopBeam]'
-}
-
-to bleRadio_sendString s {
-  bleRadio_sendPair s 0
-}
-
-
-module 'Basic Sensors' Input
-author MicroBlocks
-version 1 2
-description 'Provides blocks to read tilt in the three axes, acceleration, temperature and light level. Many boards come with this particular set of sensors, such as the micro:bit, the Circuit Playground Express, the Calliope or the Citilab ED1.'
-tags tilt acceleration light sensor
-choices accelerometerRange '1' '2' '4' '8'
-
-	// Sensing primitives for the BBC micro:bit, Calliope mini, Citilab ED1, and AdaFruit
-	// Circuit Playground Express. These boards all have accelerometers and use various
-	// techniques to sense temperature and light.
-
-	spec 'r' '[sensors:tiltX]'			'tilt x'
-	spec 'r' '[sensors:tiltY]'			'tilt y'
-	spec 'r' '[sensors:tiltZ]'			'tilt z'
-	spec 'r' '[sensors:acceleration]'	'acceleration'
-	spec 'r' '[display:lightLevel]'		'light level'
-	spec 'r' '[sensors:temperature]'	'temperature (°C)'
-	spec 'r' '[sensors:magneticField]'	'magnetic field'
-	advanced
-	spec ' ' 'setAccelRange'			'set acceleration range _ g = 100' 'menu.accelerometerRange' '1'
-
-to setAccelRange n {
-	'[sensors:setAccelerometerRange]' (0 + n)
-}
-
-
 module CoCube
 author 'Liang Shuai'
 version 2 24
@@ -1337,6 +1240,81 @@ to file_contents fileName optionBinary {
   }
   '[file:close]' fileName
   return (ifExpression binary result ('[data:convertType]' result 'string'))
+}
+
+
+module 'HTTP server' Comm
+author MicroBlocks
+version 1 4
+depends WiFi
+tags http network
+description 'Create an HTTP server in MicroBlocks. You can use this library to allow remote control for your Wifi-enabled board.
+
+Visit our [wiki](https://wiki.microblocks.fun/en/network_libraries/http-server "wiki") for more information.
+'
+
+  spec 'r' '[net:httpServerGetRequest]' 'HTTP server request : binary data _ : port _' 'bool num' false 8080
+  spec 'r' 'request method' 'method of request _' 'str' ''
+  spec 'r' 'path of request' 'path of request _' 'str' ''
+  spec 'r' 'headers of request' 'headers of request _' 'str' ''
+  spec 'r' 'body of request' 'body of request _' 'str' ''
+  spec 'r' 'content length of request' 'content length of request _' 'str' ''
+  spec ' ' '[net:respondToHttpRequest]' 'respond _ to HTTP request : with body _ : and headers _ : keepAlive _' 'str str str bool' '200 OK' 'Welcome to the MicroBlocks HTTP server' 'Content-Type: text/plain' false
+  spec 'r' '_endOfHeaders' '_end of headers _' 'str'
+  spec 'r' '_toString' '_toString _' 'auto' 'abc'
+
+to _endOfHeaders request {
+  return ('[data:find]' ('[data:unicodeString]' ('[data:makeList]' 13 10 13 10)) request)
+}
+
+to _toString aStringOrByteArray {
+  comment 'If argument is a byte array, convert it to a string. '
+  if (not (isType aStringOrByteArray 'string')) {
+    aStringOrByteArray = ('[data:join]' '' aStringOrByteArray)
+  }
+  return aStringOrByteArray
+}
+
+to 'body of request' request {
+  local 'i' (_endOfHeaders request)
+  if (i < 0) {
+    return ''
+  }
+  return ('[data:copyFromTo]' request (i + 4))
+}
+
+to 'content length of request' request {
+  local 'i' (_endOfHeaders request)
+  if (i < 0) {
+    return 0
+  }
+  local 'j' ('[data:find]' 'Content-Length: ' request)
+  if (j < 0) {
+    comment 'Try alternate capitalization'
+    j = ('[data:find]' 'Content-length: ' request)
+  }
+  if (or (j < 0) (j > i)) {
+    return 0
+  }
+  j += 16
+  local 'k' ('[data:find]' ('[data:unicodeString]' 13) request j)
+  return (('[data:copyFromTo]' request j (k - 1)) + 0)
+}
+
+to 'headers of request' request {
+  local 'i' (_endOfHeaders request)
+  if (i < 0) {
+    return ''
+  }
+  return (_toString ('[data:copyFromTo]' request 1 (i - 1)))
+}
+
+to 'path of request' request {
+  return (_toString ('[data:copyFromTo]' request (('[data:find]' ' ' request) + 1) (('[data:find]' ' HTTP' request) - 1)))
+}
+
+to 'request method' request {
+  return (_toString ('[data:copyFromTo]' request 1 (('[data:find]' ' ' request) - 1)))
 }
 
 
@@ -2234,5 +2212,101 @@ to tone_startNote note octave {
     freq = (freq * 2)
   }
   startTone ((freq + 500) / 1000)
+}
+
+
+module WiFi Comm
+author MicroBlocks
+version 1 13
+tags communication network
+description 'Connect to a WiFi network. Used in conjunction with other network libraries, such as HTTP client, HTTP server or Web Thing.
+
+Leave the IP, gateway and subnet inputs of the connect block empty to get an address from the network. To use a fixed address fill in all three, for example 192.168.1.42, 192.168.1.1 and 255.255.255.0. A hotspot with an empty password is open; otherwise the password needs at least 8 characters. 
+
+A hotspot uses channel 1 and the address 192.168.4.1 unless you fill in the channel (1 to 13) or IP inputs, for example 6 and 10.0.0.1. 
+
+Some devices, for example ones sold in the US or Canada, do not show channels 12 and 13.
+
+Visit our [wiki](https://wiki.microblocks.fun/en/network_libraries/wifi "wiki") for more information.
+'
+
+  spec ' ' 'wifiConnect' 'wifi connect to _ password _ : IP _ gateway _ subnet _' 'str str auto auto auto' 'Network_Name' '' '' '' ''
+  spec ' ' 'wifiCreateHotspot' 'wifi create hotspot _ password _ : channel _ : IP _' 'str str num auto' 'Network_Name' 'Network_Password' 1 ''
+  spec ' ' '[net:stopWiFi]' 'stop wifi'
+  space
+  spec ' ' '[net:setDomainName]' 'wifi set local domain name _ .local' 'str' 'microblocks'
+  space
+  spec 'r' 'getIPAddress' 'IP address'
+  spec 'r' '[net:myMAC]' 'MAC address'
+  space
+  spec ' ' '[net:allowWiFiAndBLE]' 'allow WiFi while using BLE _' 'bool' true
+
+to getIPAddress {
+  return ('[net:myIPAddress]')
+}
+
+to wifiConnect ssid password fixedIP gatewayIP subnetIP {
+  if (not ('[net:hasWiFi]')) {return}
+  '[net:stopWiFi]'
+  if ((pushArgCount) < 5) {
+    '[net:startWiFi]' ssid password
+  } else {
+    '[net:startWiFi]' ssid password false fixedIP gatewayIP subnetIP
+  }
+  local 'startMSecs' (millisOp)
+  repeatUntil (('[net:myIPAddress]') != '0.0.0.0') {
+    comment 'Timeout after N seconds'
+    if (((millisOp) - startMSecs) > 30000) {
+      sayIt 'Could not connect'
+      return 0
+    }
+    comment 'Slow blink while trying to connect'
+    setUserLED true
+    waitMillis 300
+    setUserLED false
+    waitMillis 300
+  }
+  repeat 6 {
+    comment 'Quick blinks when connected'
+    setUserLED true
+    waitMillis 50
+    setUserLED false
+    waitMillis 50
+  }
+  '[net:setDomainName]' 'microblocks'
+  sayIt 'My IP address is:' ('[net:myIPAddress]')
+}
+
+to wifiCreateHotspot ssid password channel ip {
+  local 'channel' (argOrDefault 3 1)
+  local 'ip' (argOrDefault 4 '')
+  if (not ('[net:hasWiFi]')) {
+    return
+  }
+  comment 'An empty password makes an open hotspot; WPA2 needs at least 8 characters.'
+  if (and ((size password) > 0) ((size password) < 8)) {
+    sayIt 'Password must be empty or at least 8 characters'
+    return 0
+  }
+  if (not (and (channel >= 1) (channel <= 13))) {
+    sayIt 'Channel must be 1 to 13'
+    return 0
+  }
+  comment 'The hotspot is the gateway of its own network.'
+  ip = ('[data:join]' '' ip)
+  '[net:startWiFi]' ssid password true ip ip '255.255.255.0' channel
+  if ('Connected' != ('[net:wifiStatus]')) {
+    sayIt 'Could not create hotspot'
+    return 0
+  }
+  repeat 6 {
+    comment 'Quick blinks when connected'
+    setUserLED true
+    waitMillis 50
+    setUserLED false
+    waitMillis 50
+  }
+  '[net:setDomainName]' 'microblocks'
+  sayIt 'My IP address is:' ('[net:myIPAddress]')
 }
 

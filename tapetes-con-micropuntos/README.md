@@ -14,6 +14,7 @@ Los mismos dibujos de la [web](https://pablomoraga.github.io/Descifrando-CoCube/
 | Señal perdida | [PDF](senal_A3_1200_grueso.pdf) | [PDF](senal_A3_1200_fino.pdf) | [PDF](senal_A3_600.pdf) |
 | Base lunar | [PDF](luna_A3_1200_grueso.pdf) | [PDF](luna_A3_1200_fino.pdf) | [PDF](luna_A3_600.pdf) |
 | Misión a Marte | [PDF](marte_A3_1200_grueso.pdf) | [PDF](marte_A3_1200_fino.pdf) | [PDF](marte_A3_600.pdf) |
+| Mar de coordenadas | [PDF](flota_A3_1200_grueso.pdf) | [PDF](flota_A3_1200_fino.pdf) | [PDF](flota_A3_600.pdf) |
 
 ## Cómo imprimirlos
 

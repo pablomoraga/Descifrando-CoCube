@@ -15,7 +15,7 @@ La función de este repositorio es recopilar actividades, retos, talleres y tape
 - **Señal perdida**: un juego de mesa para dos equipos. Una página web lleva las reglas y mueve dos CoCube por Bluetooth.
 - **Modo experto**: 17 retos con sensores, pinza, luces, mandos, micro:bit, internet e inteligencia artificial.
 - **Talleres**: dos talleres de una hora, paso a paso.
-- **Tapetes**: diez dibujos en A3 para colocar debajo del acetato (el tapete transparente de CoCube). También hay [versiones con micropuntos](tapetes-con-micropuntos/) para imprimir y usar directamente.
+- **Tapetes**: once dibujos en A3 para colocar debajo del acetato (el tapete transparente de CoCube). También hay [versiones con micropuntos](tapetes-con-micropuntos/) para imprimir y usar directamente.
 - **Para saber más**: fundamentos técnicos, cuidados del robot, problemas frecuentes y créditos.
 
 Cada actividad tiene objetivo, pistas, programa en MicroBlocks y ficha técnica para el profesorado. Muchas tienen también versión en Python.

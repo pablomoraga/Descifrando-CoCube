@@ -8,18 +8,18 @@ La función de este repositorio es recopilar actividades, retos, talleres y tape
 
 ## Qué hay
 
-- **Para empezar** y **Conoce CoCube**: conectar el robot, sus partes y sus módulos.
+- **Para empezar** y **Conoce CoCube**: conectar el robot, sus partes y sus módulos, e **itinerarios** de sesiones por edad.
 - **Conoce MicroBlocks**: la ventana del programa, las bibliotecas y cómo guardar.
 - **Comenzamos**: 34 actividades que se hacen con el kit inicial y su tapete.
-- **Practicamos**: 30 juegos y retos por equipos.
+- **Practicamos**: 36 juegos y retos por equipos. Varios usan dos robots que se hablan por radio: persecución, relevos, espía, tres en raya y telégrafo.
 - **Señal perdida**: un juego de mesa para dos equipos. Una página web lleva las reglas y mueve dos CoCube por Bluetooth.
 - **Mar de coordenadas**: hundir la flota con dos CoCube. Se programa con bloques o con Python desde la página y los robots se avisan por radio.
 - **Modo experto**: 18 retos con sensores, pinza, luces, mandos, micro:bit, internet e inteligencia artificial.
 - **Talleres**: dos talleres de una hora, paso a paso.
-- **Tapetes**: once dibujos en A3 para colocar debajo del acetato (el tapete transparente de CoCube). También hay [versiones con micropuntos](tapetes-con-micropuntos/) para imprimir y usar directamente.
+- **Tapetes**: dieciséis dibujos en A3 para colocar debajo del acetato (el tapete transparente de CoCube). También hay [versiones con micropuntos](tapetes-con-micropuntos/) para imprimir y usar directamente.
 - **Para saber más**: fundamentos técnicos, cuidados del robot, problemas frecuentes y créditos.
 
-Cada actividad tiene objetivo, pistas, programa en MicroBlocks y ficha técnica para el profesorado. Muchas tienen también versión en Python.
+Cada actividad tiene objetivo, pistas, retos en tres niveles (básico, medio y experto), programa en MicroBlocks y ficha técnica para el profesorado. Muchas tienen también versión en Python.
 
 ## Cómo está organizado
 

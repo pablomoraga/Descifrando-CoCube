@@ -361,9 +361,11 @@ details.sim{background:#122a36}
 .sm-mat{position:relative;aspect-ratio:3/2.03;background:#fff;border-radius:8px;overflow:hidden;touch-action:none;user-select:none}
 .sm-mat img,.sm-ras{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
 .sm-mesa{background:repeating-linear-gradient(92deg,#d9b78c 0 22px,#d2ae81 22px 44px)}.sm-mesa>span{position:absolute;left:10px;top:6px;font:700 12px var(--mono);color:#7a5a30}
-.sm-rob{position:absolute;width:11%;aspect-ratio:1;background:#f4f6f8;border:2px solid #1d2b38;border-radius:18%;cursor:grab;box-shadow:0 3px 8px rgba(0,0,0,.4);z-index:2}
-.sm-rob canvas{position:absolute;inset:13%;width:74%;height:74%;border-radius:10%}
-.sm-rob>i{position:absolute;top:8%;width:11%;height:84%;background:#1d2b38;border-radius:4px;left:-9%}.sm-rob>i+i{left:auto;right:-9%}
+.sm-rob{position:absolute;width:11%;aspect-ratio:1;background:linear-gradient(140deg,#5bb0f5 0%,#2f93e6 38%,#2478c2 100%);border-radius:15%;cursor:grab;box-shadow:inset 0 0 0 1.5px #1d5f9c,0 4px 9px rgba(0,0,0,.35);z-index:2}
+.sm-rob::before{content:'';position:absolute;inset:7.5%;background:#f2f0ec;border-radius:6%;box-shadow:inset 0 2px 2px rgba(0,0,0,.14),0 0 0 1px #c4c1ba}
+.sm-rob canvas{position:absolute;left:19%;top:14.5%;width:62%;height:62%;border-radius:3%;box-shadow:0 0 0 2px #2b2f35}
+.sm-rob::after{content:'';position:absolute;left:19%;top:14.5%;width:62%;height:62%;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,0) 48%);pointer-events:none}
+.sm-rob>i{position:absolute;bottom:-6%;left:11%;width:20%;height:7%;background:#3b3f45;border-radius:3px;z-index:-1}.sm-rob>i+i{left:auto;right:11%}
 .sm-rob>b{position:absolute;top:-19%;left:calc(50% - 6px);border:solid transparent;border-width:0 6px 8px;border-bottom-color:#e5533a}
 .sm-rob.pinza>b{top:-36%;left:22%;width:56%;height:34%;border:3px solid #0b7d8a;border-width:0 3px;transition:.2s;transform:scaleX(.45)}.sm-rob.pinza.abierta>b{transform:scaleX(1.15)}
 .sm-p{display:flex;flex-direction:column;gap:8px}.sm-scr{width:100%;border-radius:16px;border:7px solid #e9edf1;background:#05070a}

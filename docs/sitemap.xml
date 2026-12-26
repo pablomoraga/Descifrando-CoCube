@@ -20,6 +20,7 @@
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/microblocks/bibliotecas.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/microblocks/bloques.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/microblocks/guardar.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/microblocks/guardar-en-el-robot.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/comenzamos/</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/comenzamos/g-cara-luces-y-sonido.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/comenzamos/hola.html</loc></url>
@@ -108,6 +109,9 @@
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/practicamos/espia.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/practicamos/tres-en-raya.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/practicamos/telegrafo.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/practicamos/g-juegos-en-la-pantalla.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/practicamos/bloques-que-caen.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/practicamos/laberinto-de-bolsillo.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/g-sentidos-nuevos.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/sensor-aparcamiento.html</loc></url>
@@ -126,6 +130,7 @@
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/volante-microbit.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/g-robots-que-se-hablan.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/robots-espejo.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/luciernagas.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/piedra-papel-tijera.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/g-cocube-en-internet.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/votacion.html</loc></url>
@@ -134,6 +139,17 @@
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/aprende-ejemplos.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/te-leo-la-mente.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/experto/hablar-con-ia.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/g-panel-neopixel.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/neopixel.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/mapa-de-luz.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/ruleta-de-colores.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/g-distancia-tof.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/tof.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/theremin.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/radar.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/g-los-demas-modulos.html</loc></url>
+<url><loc>https://pablomoraga.github.io/Descifrando-CoCube/modulos/otros-modulos.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/talleres/</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/talleres/mision-andalucia.html</loc></url>
 <url><loc>https://pablomoraga.github.io/Descifrando-CoCube/talleres/operacion-rescate.html</loc></url>

@@ -587,7 +587,7 @@
   }
   var ROT = {avanza: 'avanza', gira: 'gira a la', dispara: 'dispara a', sonar: 'usa el sonar', empuja: 'empuja la lancha', repite: 'repite', si: 'si el sonar marca'};
   function bloqueHtml(b, ruta, pal) {
-    var d = pal ? ' disabled tabindex="-1"' : '', s = '<div class="fl-b k-' + b.k + '" data-ruta="' + ruta + '"' + (pal ? ' role="button" tabindex="0" aria-label="Añadir: ' + texto(b) + '"' : '') + '><span class="fl-bl">' + ROT[b.k];
+    var d = pal ? ' disabled tabindex="-1"' : '', s = '<div class="fl-b k-' + b.k + '" data-ruta="' + ruta + '"' + (pal ? ' role="button" tabindex="0" aria-label="Añadir: ' + texto(b).replace(/"/g, '&quot;') + '"' : '') + '><span class="fl-bl">' + ROT[b.k];
     if (b.k === 'avanza') s += ' <input type="number" min="1" max="6" value="' + b.n + '" data-p="n"' + d + '> casilla' + (b.n === 1 ? '' : 's');
     if (b.k === 'gira') s += pal ? ' ' + b.d : ' <select data-p="d"' + d + '><option' + (b.d === 'izquierda' ? ' selected' : '') + '>izquierda</option><option' + (b.d === 'derecha' ? ' selected' : '') + '>derecha</option></select>';
     if (b.k === 'dispara') s += ' <input type="text" maxlength="2" size="2" value="' + esc(b.c) + '" data-p="c"' + d + '>';

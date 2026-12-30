@@ -80,7 +80,7 @@
       if (r.i < 0) { if (r.a !== 90) throw new Fallo('From the harbour you can only go out to the right, to A3. Turn until you face the sea.'); i = 0; j = 2; }
       else if (i < 0 && j === 2) i = -1;
       else if (!dentro(i, j)) throw new Fallo('You would go off the sea from ' + nom(r.i, r.j) + '.');
-      if (i >= 0 && this.mar.en(i, j)) throw new Fallo('Crash! On ' + nom(i, j) + ' is your ' + this.mar.en(i, j).b.n + '.');
+      if (i >= 0 && this.mar.en(i, j)) throw new Fallo('Crash! On ' + nom(i, j) + ' there is one of your ships.');
       this.gasta('avanza'); r.i = i; r.j = j; await this.mueve();
     }
   };

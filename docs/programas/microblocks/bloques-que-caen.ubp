@@ -19,7 +19,7 @@ forever {
   nueva = 1
   '[tft:rect]' 0 0 240 240 (colorSwatch 0 0 0 255) true
   '[tft:rect]' 161 0 3 240 (colorSwatch 110 110 110 255) true
-  '[tft:text]' 'PUNTOS' 172 30 (colorSwatch 255 255 255 255) 2 false
+  '[tft:text]' 'PUNTOS' 168 30 (colorSwatch 255 255 255 255) 2 false
   '[tft:text]' puntos 172 55 (colorSwatch 255 210 40 255) 3 false
   repeatUntil (fin == 1) {
     if (nueva == 1) {

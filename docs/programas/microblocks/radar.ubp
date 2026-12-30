@@ -16,10 +16,10 @@ if ('CoCube on the mat') {
     'CoCube rotate by degree' 'cocube;right' 20 5
     waitMillis 80
     d = ('ccmodule_ToF distance')
-    if (d < 300) {
+    if (and (d > 0) (d < 300)) {
       r = ((d * 2) / 5)
-      x = (120 + ((r * ('[misc:sin]' (100 * (('CoCube direction') + 90)))) >> 14))
-      y = (120 + ((r * ('[misc:sin]' (100 * ('CoCube direction')))) >> 14))
+      x = (120 + ((r * ('[misc:sin]' (100 * ('CoCube direction')))) >> 14))
+      y = (120 + ((r * ('[misc:sin]' (100 * (('CoCube direction') + 90)))) >> 14))
       '[tft:circle]' x y 4 (colorSwatch 230 40 40 255) true
     }
   }

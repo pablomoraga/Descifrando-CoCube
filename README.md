@@ -4,7 +4,11 @@ Material fácil de usar para talleres y para el aula con el robot CoCube.
 
 **Web: https://pablomoraga.github.io/Descifrando-CoCube/**
 
-**English version: https://pablomoraga.github.io/Descifrando-CoCube/en/** (botón EN/ES en la cabecera de cada página). Los tapetes impresos siguen en español; la versión inglesa traduce sus rótulos en el texto.
+**Versió en català: https://pablomoraga.github.io/Descifrando-CoCube/ca/**
+
+**English version: https://pablomoraga.github.io/Descifrando-CoCube/en/**
+
+El idioma se cambia con el botón ES/CA/EN de la cabecera de cada página. Los tapetes impresos siguen en español; las versiones catalana e inglesa traducen sus rótulos en el texto.
 
 La función de este repositorio es recopilar actividades, retos, talleres y tapetes listos para usar con alumnado de 8 a 16 años.
 

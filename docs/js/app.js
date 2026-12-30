@@ -1,5 +1,7 @@
 // Descifrando CoCube · interacción de la web (todo se guarda solo en este navegador)
 (function () {
+  var LG = document.querySelector('details.idioma');
+  if (LG) { document.addEventListener('click', function (e) { if (!LG.contains(e.target)) LG.open = false; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && LG.open) { LG.open = false; LG.firstChild.focus(); } }); }
   var KEY = 'descifrando-cocube-hechas', ED = 'descifrando-cocube-editor';
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }

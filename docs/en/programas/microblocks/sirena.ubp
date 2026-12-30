@@ -2,21 +2,21 @@ module main
 author 'Pablo Moraga y Club Robótica Granada'
 version 1 0 
 description 'The siren'
-variables hue 
+variables pitch 
 
 script 50 50 {
 whenButtonPressed 'A'
 'led_displayImage' 'surprised'
 repeat 3 {
-  hue = 400
+  pitch = 400
   repeat 40 {
-    hue += 20
-    startTone hue
+    pitch += 20
+    startTone pitch
     waitMillis 10
   }
   repeat 40 {
-    hue += -20
-    startTone hue
+    pitch += -20
+    startTone pitch
     waitMillis 10
   }
 }

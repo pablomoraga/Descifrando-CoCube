@@ -14,7 +14,7 @@ antes = 0
 '[tft:text]' 'LIBRE' 45 100 (colorSwatch 255 255 255 255) 5 false
 forever {
   d = ('ccmodule_ToF distance')
-  if (d < 400) {
+  if (and (d > 0) (d < 400)) {
     if (escala == 0) {
       startTone (1000 - (2 * d))
     } else {

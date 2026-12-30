@@ -80,7 +80,7 @@
       if (r.i < 0) { if (r.a !== 90) throw new Fallo('Desde el puerto solo se sale hacia la derecha, a A3. Gira hasta mirar al mar.'); i = 0; j = 2; }
       else if (i < 0 && j === 2) i = -1;
       else if (!dentro(i, j)) throw new Fallo('Te saldrías del mar desde ' + nom(r.i, r.j) + '.');
-      if (i >= 0 && this.mar.en(i, j)) throw new Fallo('¡Choque! En ' + nom(i, j) + ' está vuestra ' + this.mar.en(i, j).b.n + '.');
+      if (i >= 0 && this.mar.en(i, j)) throw new Fallo('¡Choque! En ' + nom(i, j) + ' hay un barco vuestro.');
       this.gasta('avanza'); r.i = i; r.j = j; await this.mueve();
     }
   };

@@ -8,7 +8,9 @@ Material fácil de usar para talleres y para el aula con el robot CoCube.
 
 **English version: https://pablomoraga.github.io/Descifrando-CoCube/en/**
 
-El idioma se cambia con el botón ES/CA/EN de la cabecera de cada página. El título y los tapetes también cambian de idioma: «Desxifrant CoCube» en catalán y «Decoding CoCube» en inglés.
+El idioma se cambia con el botón ES/CA/EN de la cabecera de cada página. El [centro de control](https://pablomoraga.github.io/Descifrando-CoCube/tapetes/control.html) mueve un CoCube por la pantalla sobre cualquier tapete y, por Bluetooth, el robot real lo repite y envía sus datos. También funciona con un robot simulado.
+
+El título y los tapetes también cambian de idioma: «Desxifrant CoCube» en catalán y «Decoding CoCube» en inglés.
 
 La función de este repositorio es recopilar actividades, retos, talleres y tapetes listos para usar con alumnado de 8 a 16 años.
 

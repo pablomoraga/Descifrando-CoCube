@@ -85,6 +85,7 @@
       case '[data:makeList]': return n.slice(1).map(function (z) { return S.ev(z, L); });
       case 'at': var i = e(1), l = e(2); i = i === 'last' ? l.length : i === 'random' ? 1 + Math.floor(S.rnd() * l.length) : i; if (i < 1 || i > l.length) throw 'elemento ' + i + ' fuera de la lista'; return l[i - 1];
       case 'size': return e(1).length;
+      case '[data:split]': return String(e(1)).split(String(e(2)));
       case '[data:convertType]': var cv = e(1); return e(2) === 'number' ? parseInt(cv, 10) || 0 : e(2) === 'string' ? String(cv) : cv;
       case '[data:join]': return n.slice(1).map(function (z) { return String(S.ev(z, L)); }).join('');
       case 'CoCube position_X': return Math.round(S.x); case 'CoCube position_Y': return Math.round(S.y); case 'CoCube direction': return Math.round(S.a) % 360;
@@ -123,7 +124,7 @@
       case 'for': k = e(2); for (i = 0; i < (Array.isArray(k) ? k.length : k); i++) { L[n[1].v] = Array.isArray(k) ? k[i] : i + 1; yield* S.body(n[3].b, L); yield 0; } return;
       case 'waitMillis': yield Math.max(5, e(1)); return;
       case 'waitUntil': while (!e(1)) yield 5; return;
-      case 'sendBroadcast': S.msg = String(e(1)); S.note('msg', S.msg); S.fire('whenBroadcastReceived', S.msg); yield 5; return;
+      case 'sendBroadcast': S.msg = String(e(1)); S.note('msg', S.msg); if (S.o.emite) S.o.emite(S.msg); S.fire('whenBroadcastReceived', S.msg); yield 5; return;
       case 'stopAll': S.stopOthers(S.cur); return;
       case 'stopTask': case 'return': throw MARK;
       case 'resetTimer': S.t0 = S.t; return;

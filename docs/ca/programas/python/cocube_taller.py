@@ -1,7 +1,7 @@
 """cocube_taller: ordres senzilles en català per manejar CoCube amb Python des de l'ordinador.
 
 Fa servir la biblioteca «cocube» (pip install cocube). Abans cal carregar al robot el programa
-servidor: les instruccions són al web «Descifrando CoCube», apartat Coneix CoCube.
+servidor: les instruccions són al web «Desxifrant CoCube», apartat Coneix CoCube.
 
     from cocube_taller import *
     robot = Robot("QCQ")        # les tres lletres que mostra el teu robot en engegar-se

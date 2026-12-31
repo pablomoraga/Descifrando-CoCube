@@ -93,7 +93,7 @@
   }
   function inicio() {
     var bt = !!navigator.bluetooth;
-    caja.innerHTML = '<div class="sp-ini"><img src="' + ROOT + '../img/tapetes/senal.jpg" alt="Tauler de l’estació polar" width="1250" height="846"><div><h2>Com jugareu?</h2>' +
+    caja.innerHTML = '<div class="sp-ini"><img src="' + ROOT + 'img/tapetes/senal.jpg" alt="Tauler de l’estació polar" width="1250" height="846"><div><h2>Com jugareu?</h2>' +
       '<button class="sp-g" data-a="robots"' + (bt ? '' : ' disabled') + '><b>Amb dos CoCube</b><span>' + (bt ? 'La pàgina mou els robots per Bluetooth.' : 'Cal Chrome o Edge amb Bluetooth, en ordinador o Android.') + '</span></button>' +
       '<button class="sp-g" data-a="mesa"><b>Només a la pantalla</b><span>Per aprendre les regles o assajar abans.</span></button></div></div>';
   }
@@ -104,7 +104,7 @@
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   function empieza() {
-    J = new Partida(); aviso = ''; caja.innerHTML = '<div class="sp-m"><div class="sp-cab"></div><div class="sp-tab"><img src="' + ROOT + '../img/tapetes/senal.jpg" alt="" width="1250" height="846" draggable="false"><div class="sp-capa"></div>' +
+    J = new Partida(); aviso = ''; caja.innerHTML = '<div class="sp-m"><div class="sp-cab"></div><div class="sp-tab"><img src="' + ROOT + 'img/tapetes/senal.jpg" alt="" width="1250" height="846" draggable="false"><div class="sp-capa"></div>' +
       [0, 1].map(function (k) { return '<div class="sp-rob ' + EQ[k] + '" aria-hidden="true"><i></i></div>'; }).join('') + '</div><div class="sp-lado"></div></div><div class="sp-tapa" hidden></div>';
     pinta();
   }

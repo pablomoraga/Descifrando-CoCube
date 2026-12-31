@@ -2,6 +2,8 @@
 
 Los mismos dibujos de la [web](https://pablomoraga.github.io/Descifrando-CoCube/tapetes/), con los puntos que lee la cámara de CoCube. Se imprimen y el robot se coloca encima, sin el tapete transparente.
 
+**En català: [tapets amb els rètols traduïts](ca/).**
+
 | Tapete | 1200 ppp, puntos gruesos | 1200 ppp, puntos finos | 600 ppp |
 | --- | --- | --- | --- |
 | Cuadrícula | [PDF](cuadricula_A3_1200_grueso.pdf) | [PDF](cuadricula_A3_1200_fino.pdf) | – |

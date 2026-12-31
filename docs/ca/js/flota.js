@@ -411,7 +411,7 @@
 
   function inicio() {
     var bt = !!navigator.bluetooth;
-    caja.innerHTML = '<div class="fl-ini"><img src="' + ROOT + '../img/tapetes/flota.jpg" alt="Tapet del mar amb la quadrícula, el port i la flota" width="1250" height="846"><div><h2>Contra qui jugueu?</h2>' +
+    caja.innerHTML = '<div class="fl-ini"><img src="' + ROOT + 'img/tapetes/flota.jpg" alt="Tapet del mar amb la quadrícula, el port i la flota" width="1250" height="846"><div><h2>Contra qui jugueu?</h2>' +
       '<button class="fl-g" data-m="ordenador"><b>Contra l’ordinador</b><span>Per aprendre les ordres. Amb robot o només a la pantalla.</span></button>' +
       '<button class="fl-g" data-m="radio"' + (bt ? '' : ' disabled') + '><b>Contra un altre equip, per ràdio</b><span>' + (bt ? 'Cada equip amb el seu ordinador i el seu CoCube. Els robots es passen els trets.' : 'Cal Chrome o Edge amb Bluetooth, en ordinador o Android.') + '</span></button>' +
       '<button class="fl-g" data-m="voz"><b>Contra un altre equip, en veu alta</b><span>Sense ràdio: us dieu els trets i la pàgina porta el compte.</span></button>' +

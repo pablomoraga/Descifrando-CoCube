@@ -1,4 +1,4 @@
-// Descifrando CoCube · interacción de la web (todo se guarda solo en este navegador)
+// Desxifrant CoCube · interacción de la web (todo se guarda solo en este navegador)
 (function () {
   var LG = document.querySelector('details.idioma');
   if (LG) { document.addEventListener('click', function (e) { if (!LG.contains(e.target)) LG.open = false; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && LG.open) { LG.open = false; LG.firstChild.focus(); } }); }
@@ -72,7 +72,7 @@
     var n = hechas('*'), t = total('*'); document.querySelector('.ins-n').textContent = n + ' de ' + t + ' activitats fetes · ' + ganadas().length + ' de ' + B.length + ' insígnies';
     document.querySelector('.ins-b i').style.width = (100 * n / t) + '%';
     g.querySelectorAll('li').forEach(function (li, i) { var b = B[i], h = Math.min(hechas(b.c), meta(b)), ok = h >= meta(b); li.classList.toggle('ok', ok); li.querySelector('small').textContent = ok ? 'Aconseguida' : h + ' de ' + meta(b); });
-    document.querySelector('.dip-t').textContent = 'ha completat ' + n + (n === 1 ? ' activitat' : ' activitats') + ' de Descifrando CoCube';
+    document.querySelector('.dip-t').textContent = 'ha completat ' + n + (n === 1 ? ' activitat' : ' activitats') + ' de Desxifrant CoCube';
     document.querySelector('.dip-i').innerHTML = ganadas().map(function (b) { return '<span>' + b.svg + b.t + '</span>'; }).join('');
   }
   if (document.querySelector('.ins-g')) {

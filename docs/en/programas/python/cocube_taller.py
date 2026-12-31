@@ -1,7 +1,7 @@
 """cocube_taller: simple commands in English to drive CoCube with Python from the computer.
 
 It uses the «cocube» library (pip install cocube). First load the server program onto the
-robot: the instructions are on the «Descifrando CoCube» website, section Meet CoCube.
+robot: the instructions are on the «Decoding CoCube» website, section Meet CoCube.
 
     from cocube_taller import *
     robot = Robot("QCQ")        # the three letters your robot shows when it starts

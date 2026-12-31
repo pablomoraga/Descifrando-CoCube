@@ -1,4 +1,4 @@
-// Descifrando CoCube · interacción de la web (todo se guarda solo en este navegador)
+// Decoding CoCube · interacción de la web (todo se guarda solo en este navegador)
 (function () {
   var LG = document.querySelector('details.idioma');
   if (LG) { document.addEventListener('click', function (e) { if (!LG.contains(e.target)) LG.open = false; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && LG.open) { LG.open = false; LG.firstChild.focus(); } }); }
@@ -72,7 +72,7 @@
     var n = hechas('*'), t = total('*'); document.querySelector('.ins-n').textContent = n + ' of ' + t + ' activities done · ' + ganadas().length + ' of ' + B.length + ' badges';
     document.querySelector('.ins-b i').style.width = (100 * n / t) + '%';
     g.querySelectorAll('li').forEach(function (li, i) { var b = B[i], h = Math.min(hechas(b.c), meta(b)), ok = h >= meta(b); li.classList.toggle('ok', ok); li.querySelector('small').textContent = ok ? 'Earned' : h + ' of ' + meta(b); });
-    document.querySelector('.dip-t').textContent = 'has completed ' + n + (n === 1 ? ' activity' : ' activities') + ' from Descifrando CoCube';
+    document.querySelector('.dip-t').textContent = 'has completed ' + n + (n === 1 ? ' activity' : ' activities') + ' from Decoding CoCube';
     document.querySelector('.dip-i').innerHTML = ganadas().map(function (b) { return '<span>' + b.svg + b.t + '</span>'; }).join('');
   }
   if (document.querySelector('.ins-g')) {

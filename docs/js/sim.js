@@ -71,6 +71,7 @@
       case 'and': return !!(e(1) && e(2)); case 'or': return !!(e(1) || e(2)); case 'not': return !e(1);
       case 'random': var a = I(1), b = I(2); return a + Math.floor(S.rnd() * (b - a + 1));
       case 'absoluteValue': return Math.abs(I(1)); case 'minimum': return Math.min(I(1), I(2)); case 'maximum': return Math.max(I(1), I(2));
+      case '[misc:atan2]': return Math.trunc(Math.atan2(I(2), I(1)) * R2 * 100);
       case '[misc:sqrt]': return Math.floor(Math.sqrt(I(1)));
       case '[misc:rescale]': return Math.trunc(I(4) + (I(1) - I(2)) * (I(5) - I(4)) / (I(3) - I(2)));
       case 'ifExpression': return e(1) ? e(2) : e(3);

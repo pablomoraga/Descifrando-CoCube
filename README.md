@@ -19,13 +19,13 @@ La función de este repositorio es recopilar actividades, retos, talleres y tape
 - **Para empezar** y **Conoce CoCube**: conectar el robot, sus partes y sus módulos, e **itinerarios** de sesiones por edad.
 - **Conoce MicroBlocks**: la ventana del programa, las bibliotecas, cómo guardar y cómo dejar un programa guardado en el robot para usarlo sin ordenador.
 - **Comenzamos**: 34 actividades que se hacen con el kit inicial y su tapete.
-- **Practicamos**: 38 juegos y retos por equipos. Varios usan dos robots que se hablan por radio: persecución, relevos, espía, tres en raya y telégrafo. Dos son videojuegos para la pantalla del robot en los que el propio CoCube hace de mando.
+- **Practicamos**: 45 juegos y retos por equipos. Varios usan dos robots que se hablan por radio: persecución, relevos, espía, tres en raya, telégrafo y el golpe del museo. Con la partitura gigante, el robot toca la nota que pisa. Dos son videojuegos para la pantalla del robot en los que el propio CoCube hace de mando.
 - **Señal perdida**: un juego de mesa para dos equipos. Una página web lleva las reglas y mueve dos CoCube por Bluetooth.
 - **Mar de coordenadas**: hundir la flota con dos CoCube. Se programa con bloques o con Python desde la página y los robots se avisan por radio.
 - **Modo experto**: 19 retos con sensores, pinza, luces, mandos, micro:bit, varios robots por radio, internet e inteligencia artificial.
 - **Módulos**: guías del panel NeoPixel, el sensor de distancia y los demás módulos, con cuatro actividades nuevas: mapa de luz, ruleta de colores, theremin y radar.
 - **Talleres**: dos talleres de una hora, paso a paso.
-- **Tapetes**: dieciséis dibujos en A3 para colocar debajo del acetato (el tapete transparente de CoCube). También hay [versiones con micropuntos](tapetes-con-micropuntos/) para imprimir y usar directamente.
+- **Tapetes**: dieciocho dibujos en A3 para colocar debajo del acetato (el tapete transparente de CoCube). También hay [versiones con micropuntos](tapetes-con-micropuntos/) para imprimir y usar directamente.
 - **Para saber más**: fundamentos técnicos, cuidados del robot, problemas frecuentes y créditos.
 
 Cada actividad tiene objetivo, pistas, retos en tres niveles (básico, medio y experto), programa en MicroBlocks y ficha técnica para el profesorado. Muchas tienen también versión en Python.

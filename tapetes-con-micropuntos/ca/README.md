@@ -20,12 +20,14 @@ Els mateixos dibuixos del [web en català](https://pablomoraga.github.io/Descifr
 | Espanya per comunitats | [PDF](espana_A3_1200_grueso.pdf) | [PDF](espana_A3_1200_fino.pdf) | [PDF](espana_A3_600.pdf) |
 | Tauler de jocs | [PDF](tablero_A3_1200_grueso.pdf) | [PDF](tablero_A3_1200_fino.pdf) | [PDF](tablero_A3_600.pdf) |
 | Província de Granada | [PDF](granada_A3_1200_grueso.pdf) | [PDF](granada_A3_1200_fino.pdf) | [PDF](granada_A3_600.pdf) |
+| La partitura | [PDF](partitura_A3_1200_grueso.pdf) | [PDF](partitura_A3_1200_fino.pdf) | [PDF](partitura_A3_600.pdf) |
+| Nit al museu | [PDF](museo_A3_1200_grueso.pdf) | [PDF](museo_A3_1200_fino.pdf) | [PDF](museo_A3_600.pdf) |
 
 ## Com imprimir-los
 
 - Impressora làser i paper A3, al 100 %, sense ajustar a la pàgina ni estalviar tòner.
 - Els punts van en negre pur i el dibuix, en cian, magenta i groc. En una copisteria, demana que conservin els colors CMYK.
-- Comença pels punts gruixuts. És la versió provada amb el robot, amb el tapet d'Andalusia en castellà imprès a 1200 ppp. Els tapets en català no s'han provat.
+- Comença pels punts gruixuts.
 - Abans de gastar un A3, pots imprimir el [full de prova A4](prueba_impresora_A4.pdf), amb els tres tipus de punts.
 
 ## Ús

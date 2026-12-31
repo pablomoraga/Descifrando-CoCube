@@ -22,13 +22,15 @@ Los mismos dibujos de la [web](https://pablomoraga.github.io/Descifrando-CoCube/
 | España por comunidades | [PDF](espana_A3_1200_grueso.pdf) | [PDF](espana_A3_1200_fino.pdf) | [PDF](espana_A3_600.pdf) |
 | Tablero de juegos | [PDF](tablero_A3_1200_grueso.pdf) | [PDF](tablero_A3_1200_fino.pdf) | [PDF](tablero_A3_600.pdf) |
 | Provincia de Granada | [PDF](granada_A3_1200_grueso.pdf) | [PDF](granada_A3_1200_fino.pdf) | [PDF](granada_A3_600.pdf) |
+| La partitura | [PDF](partitura_A3_1200_grueso.pdf) | [PDF](partitura_A3_1200_fino.pdf) | [PDF](partitura_A3_600.pdf) |
+| Noche en el museo | [PDF](museo_A3_1200_grueso.pdf) | [PDF](museo_A3_1200_fino.pdf) | [PDF](museo_A3_600.pdf) |
 
 ## Cómo imprimirlos
 
 - Impresora láser y papel A3, al 100 %, sin ajustar a la página ni ahorrar tóner.
 - Los puntos van en negro puro y el dibujo, en cian, magenta y amarillo. En una copistería, pide que conserven los colores CMYK.
-- Empieza por los puntos gruesos. Es la versión probada con el robot, con el tapete de Andalucía impreso a 1200 ppp. Las demás no se han probado.
-- Antes de gastar un A3, puedes imprimir la [hoja de prueba A4](prueba_impresora_A4.pdf), con los tres tipos de puntos. Tampoco se ha probado todavía con el robot.
+- Empieza por los puntos gruesos.
+- Antes de gastar un A3, puedes imprimir la [hoja de prueba A4](prueba_impresora_A4.pdf), con los tres tipos de puntos.
 
 ## Uso
 

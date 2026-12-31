@@ -20,12 +20,14 @@ The same drawings as on the [English website](https://pablomoraga.github.io/Desc
 | Spain by regions | [PDF](espana_A3_1200_grueso.pdf) | [PDF](espana_A3_1200_fino.pdf) | [PDF](espana_A3_600.pdf) |
 | Games board | [PDF](tablero_A3_1200_grueso.pdf) | [PDF](tablero_A3_1200_fino.pdf) | [PDF](tablero_A3_600.pdf) |
 | Province of Granada | [PDF](granada_A3_1200_grueso.pdf) | [PDF](granada_A3_1200_fino.pdf) | [PDF](granada_A3_600.pdf) |
+| The musical staff | [PDF](partitura_A3_1200_grueso.pdf) | [PDF](partitura_A3_1200_fino.pdf) | [PDF](partitura_A3_600.pdf) |
+| Night at the museum | [PDF](museo_A3_1200_grueso.pdf) | [PDF](museo_A3_1200_fino.pdf) | [PDF](museo_A3_600.pdf) |
 
 ## How to print them
 
 - Laser printer and A3 paper, at 100 %, without fitting to the page or saving toner.
 - The dots are pure black and the drawing uses cyan, magenta and yellow. At a copy shop, ask them to keep the CMYK colours.
-- Start with the thick dots. That is the version tested with the robot, using the Spanish Andalusia mat printed at 1200 dpi. The English mats have not been tested.
+- Start with the thick dots.
 - Before using an A3 sheet, you can print the [A4 test page](prueba_impresora_A4.pdf), with the three types of dots.
 
 ## Use

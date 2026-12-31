@@ -8,7 +8,7 @@ script 50 50 {
 whenButtonPressed 'A'
 lx = ('[data:makeList]' 33 80 65 158 140 189 199 254)
 ly = ('[data:makeList]' 121 112 165 153 82 89 125 146)
-names = ('[data:makeList]' 'HUELVA' 'SEVILLA' 'CADIZ' 'MALAGA' 'CORDOBA' 'JAEN' 'GRANADA' 'ALMERIA')
+names = ('[data:makeList]' 'HUELVA' 'SEVILLE' 'CADIZ' 'MALAGA' 'CORDOBA' 'JAEN' 'GRANADA' 'ALMERIA')
 for i 8 {
   'CoCube move to' (at i lx) (at i ly) 45
   '[tft:rect]' 0 0 240 240 (colorSwatch 40 110 240 255) true

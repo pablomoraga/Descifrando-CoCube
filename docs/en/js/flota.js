@@ -411,7 +411,7 @@
 
   function inicio() {
     var bt = !!navigator.bluetooth;
-    caja.innerHTML = '<div class="fl-ini"><img src="' + ROOT + '../img/tapetes/flota.jpg" alt="Sea mat with the grid, the harbour and the fleet" width="1250" height="846"><div><h2>Who are you playing against?</h2>' +
+    caja.innerHTML = '<div class="fl-ini"><img src="' + ROOT + 'img/tapetes/flota.jpg" alt="Sea mat with the grid, the harbour and the fleet" width="1250" height="846"><div><h2>Who are you playing against?</h2>' +
       '<button class="fl-g" data-m="ordenador"><b>Against the computer</b><span>To learn the commands. With a robot or just on the screen.</span></button>' +
       '<button class="fl-g" data-m="radio"' + (bt ? '' : ' disabled') + '><b>Against another team, by radio</b><span>' + (bt ? 'Each team with its own computer and CoCube. The robots pass the shots to each other.' : 'You need Chrome or Edge with Bluetooth, on a computer or Android.') + '</span></button>' +
       '<button class="fl-g" data-m="voz"><b>Against another team, out loud</b><span>No radio: you tell each other the shots and the page keeps count.</span></button>' +

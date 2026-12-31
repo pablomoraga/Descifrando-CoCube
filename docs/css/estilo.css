@@ -632,3 +632,8 @@ details.paso-b{margin:2px 0 0;padding:0;border:0;background:none;box-shadow:none
 @media (max-width:420px){.top{gap:6px;padding:8px 10px}.idioma summary::after{display:none}.top .brand-t{font-size:13px}.menu-btn{padding-left:10px;padding-right:10px}}
 @media (min-width:901px) and (max-width:1365px){.top{gap:8px;padding:10px 14px}.topnav a{font-size:12px;padding:9px 5px}}
 .rueda.fi{margin-left:.12em}
+/* CoCube en la cabecera: color liso y más grande; el rayado del lápiz no se lee en pequeño */
+.top .brand .lapiz{background:none;color:#ffd9a0;-webkit-text-fill-color:#ffd9a0;-webkit-text-stroke:.3px #ffd9a0;font-size:1.65em;line-height:.6;letter-spacing:.02em;vertical-align:-.06em}
+@media (max-width:420px){.top .brand-t{font-size:12px}.top .brand .lapiz{font-size:1.4em;letter-spacing:0}.top .brand{gap:5px}}
+@media (max-width:350px){.top .brand-t{font-size:11px}}
+@media (min-width:901px) and (max-width:1240px){.top .brand-t{font-size:14.5px}.top .brand .lapiz{font-size:1.5em}.top .brand{gap:7px}}

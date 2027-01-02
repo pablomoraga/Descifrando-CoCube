@@ -2,12 +2,13 @@ module main
 author 'Pablo Moraga y Club Robótica Granada'
 version 1 0 
 description 'Control centre'
-variables last action on_mat parts number order limit target_x target_y speed angle 
+variables last sensor action on_mat reading name parts number order limit target_x target_y speed angle 
 
 script 50 50 {
 whenStarted
 'led_displayImage' 'happy'
 last = 0
+sensor = 'no'
 action = ''
 forever {
   if (action == 've') {
@@ -32,7 +33,19 @@ forever {
   if ('CoCube on the mat') {
     on_mat = 1
   }
-  sendBroadcast ('[data:join]' 'dato ' ('CoCube position_X') ' ' ('CoCube position_Y') ' ' ('CoCube direction') ' ' on_mat ' ' ('CoCube battery percentage') ' ' last)
+  reading = 0
+  if (sensor == 'tof') {
+    reading = ('ccmodule_ToF distance')
+  } (sensor == 'luz') {
+    reading = ('ccmodule_DLight level')
+  } (sensor == 'falta') {
+    reading = -9
+  }
+  name = sensor
+  if (sensor == 'falta') {
+    name = 'tof'
+  }
+  sendBroadcast ('[data:join]' 'dato ' ('CoCube position_X') ' ' ('CoCube position_Y') ' ' ('CoCube direction') ' ' on_mat ' ' ('CoCube battery percentage') ' ' last ' ' name ' ' reading)
   waitMillis 150
 }
 }
@@ -56,6 +69,22 @@ if (and (number > 0) (number != last)) {
     'led_displayImage' (at 3 parts)
   } (order == 'nota') {
     playMIDIKey ('[data:convertType]' (at 3 parts) 'number') 250
+  } (order == 'luces') {
+    sensor = 'no'
+    'ccmodule_attach NeoPixels'
+    'ccmodule_set all NeoPixels color' ('[data:convertType]' (at 3 parts) 'number')
+  } (order == 'sensor') {
+    sensor = (at 3 parts)
+    if (and (sensor == 'tof') (not ('ccmodule_ToF connected'))) {
+      sensor = 'falta'
+    }
+  } (order == 'pinza') {
+    sensor = 'no'
+    if ((at 3 parts) == 'abre') {
+      'ccmodule_gripper open'
+    } else {
+      'ccmodule_gripper close'
+    }
   } else {
     action = ''
     'CoCube wheels break'

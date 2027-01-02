@@ -8,7 +8,7 @@ Material fácil de usar para talleres y para el aula con el robot CoCube.
 
 **English version: https://pablomoraga.github.io/Descifrando-CoCube/en/**
 
-El idioma se cambia con el botón ES/CA/EN de la cabecera de cada página. El [centro de control](https://pablomoraga.github.io/Descifrando-CoCube/tapetes/control.html) mueve un CoCube por la pantalla sobre cualquier tapete y, por Bluetooth, el robot real lo repite y envía sus datos. También funciona con un robot simulado.
+El idioma se cambia con el botón ES/CA/EN de la cabecera de cada página. El [centro de control](https://pablomoraga.github.io/Descifrando-CoCube/tapetes/control.html) mueve un CoCube por la pantalla sobre cualquier tapete y, por Bluetooth, el robot real lo repite y envía sus datos. También entiende órdenes escritas, hace radares y mapas de luz con los módulos y propone un reto de recogida. Funciona igualmente con un robot simulado.
 
 El título y los tapetes también cambian de idioma: «Desxifrant CoCube» en catalán y «Decoding CoCube» en inglés.
 
